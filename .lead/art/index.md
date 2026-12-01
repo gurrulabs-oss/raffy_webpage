@@ -68,4 +68,28 @@
 | cuna-cama-c-1.png | B redo: flat back wall with window, no corner; toddler sits on edge of low oak bed with rail patting mattress, mother sits cross-legged on rug, hand on his back; empty crib left | scene | photoreal warm lifestyle (.lead/style.md) | T-067 cover candidate | |
 | cuna-cama-d-1.png | B redo: toddler climbs onto low oak bed over the rail laughing, mother kneels left smiling, hands on knees; empty crib behind; dark smudge artifact top-right | scene | photoreal warm lifestyle (.lead/style.md) | T-067 cover candidate (owner liked; bed rail unrealistic) | |
 | cuna-cama-e-1.png | D redo: realistic low oak toddler bed with headboard/footboard and half-length rail; toddler climbs in laughing through open side, mother kneels left smiling, empty crib behind; no smudge | scene | photoreal warm lifestyle (.lead/style.md) | T-067 cover candidate | yes |
+| toy-contraste-a-1.png | Black-and-white high-contrast baby cards, one propped on knitted cushion, on cream rug; eye level | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 0-6 m | |
+| toy-contraste-b-1.png | Same high-contrast cards, higher 3/4 view, more spread out | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 0-6 m | |
+| toy-gimnasio-a-1.png | Wooden A-frame baby play gym over round cream mat, felt star/ring/cloud; eye level | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 0-6 m | |
+| toy-gimnasio-b-1.png | Same play gym, higher 3/4 view | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 0-6 m | |
+| toy-mordedor-a-1.png | Sage silicone ring, blue leaf and wood/peach knit teethers on rug; eye level | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 0-6 m | |
+| toy-mordedor-b-1.png | Same teethers from above, spread apart | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 0-6 m | |
+| toy-vasos-a-1.png | Pastel stacking cups, 3 stacked + loose ones; eye level | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 6-12 m | |
+| toy-vasos-b-1.png | Same stacking cups, higher 3/4 view | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 6-12 m | |
+| toy-permanencia-a-1.png | Oak object-permanence box, sage ball in tray, peach ball beside; eye level | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 6-12 m | |
+| toy-permanencia-b-1.png | Same permanence box, higher 3/4 view | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 6-12 m | |
+| toy-xilofono-a-1.png | Oak baby xylophone, pastel keys, two mallets; eye level | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 6-12 m | |
+| toy-xilofono-b-1.png | Same xylophone, higher 3/4 view | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 6-12 m | |
+| toy-carro-a-1.png | Oak push walker cart with pastel blocks; eye level | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 1-2 años | |
+| toy-carro-b-1.png | Same push cart, higher 3/4 view | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 1-2 años | |
+| toy-encajable-a-1.png | Oak shape-sorter cube, pastel shapes beside it; eye level | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 1-2 años | |
+| toy-encajable-b-1.png | Same shape sorter from above; rug fades to white vignette (defect) | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 1-2 años | |
+| toy-cocinita-a-1.png | Oak/cream toddler play kitchen with pan and pot, against wall; eye level | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 2-3 años | |
+| toy-cocinita-b-1.png | Same play kitchen, 3/4 view, armchair behind | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 2-3 años | |
+| toy-bloques-a-1.png | Pastel big interlocking bricks tower; image is a circle on white (defect) | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 2-3 años | |
+| toy-bloques-b-1.png | Pastel big interlocking bricks tower + loose bricks, 3/4 view | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 2-3 años | |
+| toy-triciclo-a-1.png | Sage/wood toddler tricycle on rug; eye level | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 2-3 años | |
+| toy-triciclo-b-1.png | Same tricycle, higher 3/4 view, armchair behind | other | photoreal "on the rug" toy card (T-055) | T-055 shop card 2-3 años | |
+| portada-juguetes-a-1.png | Toys in a row on rug (blocks, rainbow, ball, pan, sorter), baby hands from left; white faded edges | scene | photoreal warm lifestyle (.lead/style.md) | T-055 cover candidate | |
+| portada-juguetes-b-1.png | Toy cluster from above (rainbow, ball, pan+spoon, sorter, blocks), baby hands bottom right | scene | photoreal warm lifestyle (.lead/style.md) | T-055 cover candidate | |
 | cuna-cama-f-1.png | D redo: Montessori floor bed (low frame, short rail at head); toddler crawls on laughing, mother kneels left smiling (face visible), empty crib behind | scene | photoreal warm lifestyle (.lead/style.md) | T-067 cover candidate | |
