@@ -9,7 +9,7 @@ import { credentialsDir, dateWindows, snapshotDir, parseArgs } from './lib/commo
 const PREFIX = 'Raffy Webpage - ';
 const DOWNLOAD = PREFIX + 'Download Button Clicked';
 // Click events that are neither downloads nor tool funnel steps; never counted as page views.
-const NON_PAGE_VIEW_EVENTS = new Set([PREFIX + 'Meal Planner Link Clicked']);
+const NON_PAGE_VIEW_EVENTS = new Set([PREFIX + 'Meal Planner Link Clicked', PREFIX + 'Amazon Link Clicked']);
 const SUBMIT_SUFFIX = ' Submit Clicked';
 const RESULTS_SUFFIX = ' Results Shown';
 const LOCALES = new Set(['en', 'es', 'fr', 'pt', 'it', 'de']);
