@@ -1414,3 +1414,11 @@ a.chip{text-decoration:none}
 .appx .shot.promo { align-self: center; width: 160px; height: auto; border: 0; border-radius: 14px; }
 .appx .shot.promo img { height: auto; object-fit: contain; }
 @media (max-width: 640px) { .appx .shot.promo { width: 120px; height: auto; } }
+
+/* Amazon product cards in articles (used once an affiliate ID exists for the locale) */
+.shop { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:-.2em 0 1.4em; }
+.prose .shop a { display:flex; flex-direction:column; gap:6px; padding:10px; border:1px solid #e7e1d8; border-radius:12px; background:#fff; color:inherit; text-decoration:none; font-size:.9em; line-height:1.3; }
+.shop img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:8px; }
+.shop .go { color:#2b7a5b; font-weight:700; font-size:.92em; }
+@media (max-width:520px){ .shop { grid-template-columns:repeat(2,1fr); } }
+.shop-note { font-size:.85em; color:#6b6b6b; }

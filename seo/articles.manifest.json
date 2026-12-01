@@ -49,6 +49,18 @@
       }
     },
     {
+      "id": "article_toys_by_age",
+      "type": "article",
+      "routes": {
+        "en": "/en/articles/best-toys-for-babies-by-age.html",
+        "es": "/es/articulos/juguetes-bebes-por-edad.html",
+        "fr": "/fr/articles/jouets-bebes-par-age.html",
+        "pt": "/pt/artigos/brinquedos-para-bebes-por-idade.html",
+        "it": "/it/articoli/giocattoli-neonati-per-eta.html",
+        "de": "/de/ratgeber/spielzeug-baby-nach-alter.html"
+      }
+    },
+    {
       "id": "article_solids_guide",
       "type": "article",
       "routes": {

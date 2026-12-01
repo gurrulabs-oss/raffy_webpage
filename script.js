@@ -573,6 +573,29 @@ document.addEventListener("click", (event) => {
   if (link) trackPlannerLinkClick(link);
 });
 
+function trackAmazonLinkClick(link) {
+  let store = "";
+  try { store = new URL(link.href).hostname; } catch (error) {}
+  const payload = {
+    cta_location: link.dataset.trackAmazon || "unknown",
+    store,
+    locale: getTrackingContext().language,
+    page: window.location.pathname
+  };
+
+  if (window.mixpanel && typeof window.mixpanel.track === "function") {
+    window.mixpanel.track("Raffy Webpage - Amazon Link Clicked", payload);
+  }
+}
+
+// Amazon product cards in articles: <a data-track-amazon="age-0-6m|...">.
+document.addEventListener("click", (event) => {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+  const link = target.closest("a[data-track-amazon]");
+  if (link) trackAmazonLinkClick(link);
+});
+
 // Analytics consent (GDPR/ePrivacy): Mixpanel stores an id on the device, so it only starts after "Accept".
 // The choice itself is strictly necessary storage. A footer "Cookies" link reopens the banner to change it.
 const CONSENT_KEY = "raffy_analytics_consent";
