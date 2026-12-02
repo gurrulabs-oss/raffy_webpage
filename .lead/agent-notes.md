@@ -56,4 +56,5 @@ Learned gotchas, terse. Trim via a "Refresh knowledge" ticket.
 - CDP template `.lead/scratch/T-011/cdp.mjs` + `python3 -m http.server <port>`; seed consent 'denied' + Mixpanel stub via `Page.addScriptToEvaluateOnNewDocument`.
 - Use `Emulation.setDeviceMetricsOverride` (1280/390). Before full-page shots set `img.loading='eager'`, `scrollBehavior='auto'`, viewport height = page height.
 - Articles hubs: `section.topic` rows + `.menu-block`; new articles go in their topic row.
+- One-command shots: `--headless=new --window-size` floors width at ~500 px; for 390 put the page in a 390px iframe centered in a 600px window, then `sips -c H 390` (sips `--cropOffset` is ignored, crops centre).
 - Ports 8123/8142 may be stale. zsh: never name a loop var `path`.
