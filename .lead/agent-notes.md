@@ -44,6 +44,7 @@ Learned gotchas, terse. Trim via a "Refresh knowledge" ticket.
 ## Workers / translation
 - Translation workers miss short labels, FAQ JSON-LD, Play button text, English "checked"/`Home`; grep after. They also drift on study wording across locales (T-055 Dauch): diff key claims vs es.
 - `.lead/scratch/` gitignored, worker writes blocked: harnesses in `scripts/<area>/`, temp in `/tmp/t0NN-*`.
+- fr NBSP regex run on a whole locale also rewrites unrelated pages: limit it to files the ticket changes.
 - fr: fix spaces before `: ; ? !` / in « » with `(?<=\S) (?=[:;?!](\s|<|"|$))` → U+00A0; grep ` [:;?!]` = 0.
 - App UI labels: `/Users/unaidiaz-chiron/AndroidStudioProjects/Parenting/app/src/main/res/values{,-es,-fr,-pt}/strings.xml` (it/de quote English UI).
 
@@ -56,5 +57,5 @@ Learned gotchas, terse. Trim via a "Refresh knowledge" ticket.
 - CDP template `.lead/scratch/T-011/cdp.mjs` + `python3 -m http.server <port>`; seed consent 'denied' + Mixpanel stub via `Page.addScriptToEvaluateOnNewDocument`.
 - Use `Emulation.setDeviceMetricsOverride` (1280/390). Before full-page shots set `img.loading='eager'`, `scrollBehavior='auto'`, viewport height = page height.
 - Articles hubs: `section.topic` rows + `.menu-block`; new articles go in their topic row.
-- One-command shots: `--headless=new --window-size` floors width at ~500 px; for 390 put the page in a 390px iframe centered in a 600px window, then `sips -c H 390` (sips `--cropOffset` is ignored, crops centre).
+- One-command shots: `--headless=new --window-size` floors width at ~500 px; for 390 put the page in a 390px iframe centered in a 600px window, then `sips -c H 390` (sips `--cropOffset` is ignored, crops centre). Strip `loading="lazy"` in a temp copy first or below-fold images shoot blank.
 - Ports 8123/8142 may be stale. zsh: never name a loop var `path`.
