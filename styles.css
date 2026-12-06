@@ -1422,3 +1422,39 @@ a.chip{text-decoration:none}
 .shop .go { color:#2b7a5b; font-weight:700; font-size:.92em; }
 @media (max-width:520px){ .shop { grid-template-columns:repeat(2,1fr); } }
 .shop-note { font-size:.85em; color:#6b6b6b; }
+
+/* Reference tables inside collapsed <details> (calculator pages do not load article.css) */
+.table-scroll { overflow-x: auto; border-radius: var(--r-md); border: 1px solid var(--line); }
+.menu-table { width: 100%; border-collapse: collapse; background: #fff; font-size: var(--fs-sm); }
+.table-scroll .menu-table { border: 0; min-width: 560px; }
+.menu-table th, .menu-table td { padding: .7rem .9rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); line-height: 1.5; }
+.menu-table th { background: var(--mint-100); color: var(--ink); font-weight: 800; }
+.menu-table td.num, .menu-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.menu-table td:first-child { white-space: nowrap; }
+.menu-table th[colspan] { text-align: center; border-left: 1px solid var(--line); }
+.menu-table caption { caption-side: bottom; text-align: left; font-size: var(--fs-sm); color: var(--ink-2); padding: .5rem .2rem; }
+
+/* Sleep schedule article (T-074): key-fact line, sample-day cards, table as one card per age on phones */
+.kfact { border-left: 4px solid var(--mint-500); background: var(--mint-50); padding: .6rem .9rem; border-radius: 0 10px 10px 0; font-weight: 600; margin: .4rem 0 1rem; }
+.kfact .k { font-weight: 800; color: #11734b; margin-right: .3em; }
+.kfact .k::after { content: " ·"; }
+.day-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 1rem 0 1.4rem; }
+.day-plan { border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; padding: 12px 14px; }
+.day-plan h3 { margin: 0 0 .2rem; font-size: 1rem; }
+.day-plan .meta { font-size: 12px; color: var(--ink-2); margin: 0 0 .5rem; }
+.day-plan ol { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+.day-plan li { display: flex; gap: 10px; padding: 4px 0; border-top: 1px dashed var(--line); }
+.day-plan li:first-child { border-top: 0; }
+.day-plan time { font-variant-numeric: tabular-nums; font-weight: 800; min-width: 92px; }
+.day-plan li.nap { color: #1d5b86; }
+@media (max-width: 640px) {
+  .sleep-cards { overflow: visible; border: 0; background: none; }
+  .sleep-cards .menu-table { min-width: 0; }
+  .sleep-cards table, .sleep-cards tbody, .sleep-cards td, .sleep-cards caption { display: block; width: auto; }
+  .sleep-cards thead { display: none; }
+  .sleep-cards tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin: 0 0 8px; background: #fff; }
+  .sleep-cards .menu-table td { border: 0; padding: 0; text-align: left; font-size: 15px; white-space: normal; font-weight: 600; }
+  .sleep-cards .menu-table td:first-child { grid-column: 1 / -1; font-weight: 800; font-size: 17px; color: var(--ink); }
+  .sleep-cards .menu-table td[data-label]::before { content: attr(data-label); display: block; color: var(--ink-2); font-weight: 400; font-size: 12px; }
+  .sleep-cards caption { caption-side: bottom; margin-top: 6px; }
+}

@@ -1,15 +1,18 @@
 // Check weekly-menu article arithmetic. Usage: node check-menu-sums.mjs <page.html> [more pages...]
 // Locale-agnostic: numbers are read by position (kcal, then carbs/protein/fat), never by label.
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-const nums = (s) => (s.match(/\d+/g) || []).map(Number);
-const tag = (html, re) => [...html.matchAll(re)].map((m) => m[1]);
+export const nums = (s) => (s.match(/\d+/g) || []).map(Number);
+export const tag = (html, re) => [...html.matchAll(re)].map((m) => m[1]);
+
+export const dayBlocks = (html) => html.split('<section class="day-menu').slice(1).map((s) => s.split('</section>')[0]);
 
 function check(file) {
   const html = readFileSync(file, 'utf8');
   const errs = [];
   const fail = (day, msg) => errs.push(`${file} ${day ? `day ${day}` : 'page'}: ${msg}`);
-  const days = html.split('<section class="day-menu').slice(1).map((s) => s.split('</section>')[0]);
+  const days = dayBlocks(html);
   if (days.length !== 7) fail(0, `expected 7 day-menu sections, found ${days.length}`);
 
   // answer box: energy range ("A-B kcal") and "this menu: ~N"
@@ -64,6 +67,7 @@ function check(file) {
   return { errs, totals, mean };
 }
 
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
 let bad = 0;
 for (const file of process.argv.slice(2)) {
   const { errs, totals, mean } = check(file);
@@ -71,3 +75,4 @@ for (const file of process.argv.slice(2)) {
   else console.log(`OK ${file}: ${totals.length} days, mean ${mean.toFixed(0)} kcal`);
 }
 process.exit(bad || process.argv.length < 3 ? 1 : 0);
+}

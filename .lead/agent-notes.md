@@ -59,3 +59,5 @@ Learned gotchas, terse. Trim via a "Refresh knowledge" ticket.
 - Articles hubs: `section.topic` rows + `.menu-block`; new articles go in their topic row.
 - One-command shots: `--headless=new --window-size` floors width at ~500 px; for 390 put the page in a 390px iframe centered in a 600px window, then `sips -c H 390` (sips `--cropOffset` is ignored, crops centre). Strip `loading="lazy"` in a temp copy first or below-fold images shoot blank.
 - Ports 8123/8142 may be stale. zsh: never name a loop var `path`.
+- Parallel workers: forbid `seo:all`/`seo:sitemap`/`articles:readtime` (repo-wide rewrites race other workers); lead runs them once after.
+- Copying final pages to `.lead/designs/T-NNN/`: mockups already hold `styles.css`/`article.css`; prefix copies `final-*` so nothing is overwritten.

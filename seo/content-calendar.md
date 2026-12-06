@@ -16,6 +16,7 @@
 - FAQ section when useful for search intent.
 - Medical safety disclaimer and pediatric escalation guidance.
 - JSON-LD Article with `datePublished` and `dateModified`.
+- App comparison / alternatives pages: in every app comparison Raffy is entry 1 and first table row; the rest ordered by Google Play review count; the disclosure says Raffy is first because it is ours. (Unai, 2026-12-05)
 
 ## Publishing checklist
 - Route added to `seo/articles.manifest.json`.

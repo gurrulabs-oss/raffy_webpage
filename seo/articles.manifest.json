@@ -193,6 +193,18 @@
       }
     },
     {
+      "id": "article_nara_alternatives",
+      "type": "article",
+      "routes": {
+        "en": "/en/articles/nara-baby-alternatives-android.html",
+        "es": "/es/articulos/alternativas-nara-baby-android.html",
+        "fr": "/fr/articles/alternatives-nara-baby-android.html",
+        "pt": "/pt/artigos/alternativas-nara-baby-android.html",
+        "it": "/it/articoli/alternative-nara-baby-android.html",
+        "de": "/de/ratgeber/nara-baby-alternativen-android.html"
+      }
+    },
+    {
       "id": "article_growth_percentiles",
       "type": "article",
       "routes": {

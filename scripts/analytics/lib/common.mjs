@@ -37,13 +37,13 @@ export function loadGscKey() {
 const iso = (d) => d.toISOString().slice(0, 10);
 
 // current = 28 complete days ending 3 days ago (UTC); previous = the 28 days before.
-export function dateWindows(now = new Date()) {
+export function dateWindows(now = new Date(), days = 28) {
   const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
   const day = 86400000;
   const end = new Date(today - 3 * day);
-  const start = new Date(end - 27 * day);
+  const start = new Date(end - (days - 1) * day);
   const pEnd = new Date(start - day);
-  const pStart = new Date(pEnd - 27 * day);
+  const pStart = new Date(pEnd - (days - 1) * day);
   return { current: [iso(start), iso(end)], previous: [iso(pStart), iso(pEnd)] };
 }
 

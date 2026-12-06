@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Mixpanel raw-export aggregator for raffyparenting.com.
-// Usage: node scripts/analytics/mixpanel.mjs [--fixtures <dir>] [--out <dir>]
+// Usage: node scripts/analytics/mixpanel.mjs [--fixtures <dir>] [--out <dir>] [--days N (default 28)]
 // Exit codes: 0 ok, 1 API error, 2 missing credentials.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -46,7 +46,7 @@ function pathOf(props) {
 }
 
 function newWindow() {
-  return { pages: new Map(), visitors: new Set(), aiReferrals: {}, utmSources: {}, toolEvents: [] };
+  return { pages: new Map(), visitors: new Set(), aiReferrals: {}, aiByPage: {}, utmSources: {}, toolEvents: [] };
 }
 
 function newPage(p) {
@@ -97,7 +97,9 @@ function addEvent(win, ev) {
     page.pageViews++;
     if (id != null) { page.visitors.add(id); win.visitors.add(id); }
     if (props.ai_referral === true || props.ai_referral === 'true') {
-      bump(win.aiReferrals, props.ai_referrer_source || 'unknown');
+      const src = props.ai_referrer_source || 'unknown';
+      bump(win.aiReferrals, src);
+      bump((win.aiByPage[p] ||= {}), src);
     }
     if (props.utm_source) bump(win.utmSources, String(props.utm_source));
   }
@@ -154,7 +156,7 @@ function finalize(win) {
       conversion: pageViews > 0 ? downloads / pageViews : null,
       toolSubmits: sum('toolSubmits'), toolResults: sum('toolResults'),
     },
-    pages, aiReferrals: win.aiReferrals, utmSources: win.utmSources, toolFunnel: toolFunnel(win.toolEvents),
+    pages, aiReferrals: win.aiReferrals, aiByPage: win.aiByPage, utmSources: win.utmSources, toolFunnel: toolFunnel(win.toolEvents),
   };
 }
 
@@ -224,7 +226,7 @@ async function fixtureWindow(dir, name) {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const now = new Date();
-  const range = dateWindows(now);
+  const range = dateWindows(now, Number(args.days) || 28);
   let creds = null;
   if (!args.fixtures) creds = loadCredentials();
 

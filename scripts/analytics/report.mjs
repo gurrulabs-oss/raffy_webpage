@@ -179,7 +179,14 @@ function sectionMixpanel() {
     ? table(['AI source', 'Current', 'Previous', 'Δ'], sources.sort((a, b) => num(ai(c.aiReferrals)[b]) - num(ai(c.aiReferrals)[a]))
       .map((s) => [s, int(ai(c.aiReferrals)[s]), int(ai(p.aiReferrals)[s]), delta(ai(c.aiReferrals)[s], ai(p.aiReferrals)[s])]))
     : '_No AI referrals recorded._';
-  return [table(['Page', 'Views', 'Downloads', 'Conversion', 'Top CTA'], rows), '', '**Totals**', '', tot, '', '**AI referrals**', '', aiT].join('\n');
+  const byPage = (w) => Object.entries(ai(w.aiByPage)).flatMap(([pg, o]) => Object.entries(ai(o)).map(([s, n]) => [`${pg}\u0000${s}`, num(n)]));
+  const cp = new Map(byPage(c)); const pp = new Map(byPage(p));
+  const aiPageT = cp.size || pp.size
+    ? table(['Page', 'AI source', 'Current', 'Previous', 'Δ'], [...new Set([...cp.keys(), ...pp.keys()])]
+      .sort((a, b) => (cp.get(b) || 0) - (cp.get(a) || 0) || a.localeCompare(b))
+      .map((k) => { const [pg, s] = k.split('\u0000'); return [pg, s, int(cp.get(k) || 0), int(pp.get(k) || 0), delta(cp.get(k) || 0, pp.get(k) || 0)]; }))
+    : '_No AI referrals recorded._';
+  return [table(['Page', 'Views', 'Downloads', 'Conversion', 'Top CTA'], rows), '', '**Totals**', '', tot, '', '**AI referrals**', '', aiT, '', '**AI referrals by page**', '', aiPageT].join('\n');
 }
 
 function sectionToolFunnel() {
