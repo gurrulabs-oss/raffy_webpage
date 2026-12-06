@@ -163,13 +163,21 @@ Evidence is mixed; most vendor guides are unproven. Best supported:
 | pt9 | rotina diária do recém-nascido | | | | |
 | pt10 | marcos do primeiro ano do bebê mês a mês | | | | |
 
+### ChatGPT prompt results (T-074, run by Unai 2026-12-04, final)
+
+Manual prompt checks stopped after these two (owner, 2026-12-04): success is now measured by Mixpanel AI referrals per page and Bing.
+- en2 "app to track baby feeding and sleep on android": Raffy not named. Recommends Huckleberry, Nara Baby ("best free option", ad-free), Baby Daybook; sources are the apps' Google Play listings, no roundup article.
+- en3 "baby sleep routine by age": Raffy not named. ChatGPT builds its own age table (total sleep, naps, wake windows) + example schedule + bedtime routine; cites PMC and HealthyChildren.org.
+- Takeaways: Nara Baby was missing from our comparisons (T-074 added a page); for app prompts the Play listing text matters (app-side); sleep pages need data health bodies lack (sample days per age, stated method).
+
 ### Mixpanel AI-referral numbers
 
-To fill. `npm run analytics:pull` failed on 2026-10-25 on this machine: `~/.config/raffy-analytics/config.json` and `gsc-service-account.json` do not exist. Fix: create them per `docs/analytics.md#setup` (Mixpanel Consumer service account username/secret + project ID, EU host), rerun, then read the newest `.lead/analytics/<date>/report.md` and `mixpanel.json`. Break down by `ai_referral` / `ai_referrer_source` (chatgpt, perplexity, gemini, copilot, claude, other) for the last 28-90 days. Do not commit `.lead/analytics/`.
+To fill. Since at least 2026-12-04 the Mixpanel export returns 401 "Unable to authenticate request" (re-checked 2026-12-06): the service-account secret in `~/.config/raffy-analytics/config.json` is rejected and needs replacing (`docs/analytics.md#setup`). Then run `npm run analytics:pull` and copy the "AI referrals by page" table from `.lead/analytics/<date>/report.md` (page × source, current vs previous 28 days); for 90 days run `node scripts/analytics/mixpanel.mjs --days 90 --out /tmp/mp90` and read `aiByPage` in its `mixpanel.json`. Do not commit `.lead/analytics/`.
 
-| Window | Source | Page views | Sessions |
+| Window | Page | Source | Page views |
 |---|---|---|---|
-| last 28 days | chatgpt / perplexity / gemini / copilot / claude / other | to fill | to fill |
+| last 28 days | to fill | to fill | to fill |
+| last 90 days | to fill | to fill | to fill |
 
 Note: many assistants strip the referrer (app or mobile), so this undercounts. Gemini and Claude often appear as direct.
 
