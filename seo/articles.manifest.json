@@ -73,6 +73,18 @@
       }
     },
     {
+      "id": "article_honey_before_1_year",
+      "type": "article",
+      "routes": {
+        "en": "/en/articles/honey-baby-under-1-year.html",
+        "es": "/es/articulos/miel-bebe-antes-del-ano.html",
+        "fr": "/fr/articles/miel-bebe-avant-1-an.html",
+        "pt": "/pt/artigos/mel-bebe-antes-de-1-ano.html",
+        "it": "/it/articoli/miele-bambino-primo-anno.html",
+        "de": "/de/ratgeber/honig-baby-erstes-jahr.html"
+      }
+    },
+    {
       "id": "article_weekly_menu_6_months",
       "type": "article",
       "routes": {
