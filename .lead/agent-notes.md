@@ -61,3 +61,6 @@ Learned gotchas, terse. Trim via a "Refresh knowledge" ticket.
 - Ports 8123/8142 may be stale. zsh: never name a loop var `path`.
 - Parallel workers: forbid `seo:all`/`seo:sitemap`/`articles:readtime` (repo-wide rewrites race other workers); lead runs them once after.
 - Copying final pages to `.lead/designs/T-NNN/`: mockups already hold `styles.css`/`article.css`; prefix copies `final-*` so nothing is overwritten.
+- Translation workers that regenerate files from a /tmp generator wipe seo_sync output and lead fixes (CSS dedupe): rerun `seo:all` after every fix round. es workers copied the template's duplicate `styles.css`/`article.css` links: grep `rel="stylesheet"` count.
+- Manifest ids are `article_<snake>`; `data-page-key` must equal it (worker invented a kebab id). aesan.gob.es PDFs time out on WebFetch; BfR PDFs CID-encoded (no text); gov.br/saude says honey <2 y (don't cite for 12 m rule).
+- Headless full-page shots: add `--virtual-time-budget=5000` or the article cover shoots blank.
