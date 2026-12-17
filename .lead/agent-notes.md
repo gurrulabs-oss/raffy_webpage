@@ -8,7 +8,7 @@ Learned gotchas, terse. Trim via a "Refresh knowledge" ticket.
 - Mixpanel numbers before 2026-10-27 include local/preview traffic: treat as inflated until ~2026-11-24 (accepted, no fix).
 - Owner-editable page: copy to `.lead/designs/T-NNN/<name>.html` + assets, no `script.js`, `design: yes`, `contenteditable` + "Descargar HTML editado" blob download (lands in `~/Downloads/`).
 - Article covers 1200×630 (`sips --resampleWidth 1200` + `--cropToHeightWidth 630 1200`, `cwebp -q 80`). Card = `<div class="a-thumb"><img loading=lazy …webp>`; og/twitter/JSON-LD = PNG/JPG.
-- Never promise diaper or vaccine tracking: app has NO diaper/vaccine log, sleep predictions, export, caregiver invite; has bottle/breastfeeding, solids, sleep + reminders, growth (WHO), doctor, diary, milk bank. Play listing = feature source of truth.
+- Diaper log EXISTS since app 1.7.0 (screen «Pañales»: pis/caca/both, today arc, «Anoche» view, history); captures in Parenting `.lead/mockup/app.html` `data-screen="Diapers…"` (base64 webp). Never promise vaccine tracking: app has NO vaccine log, sleep predictions, export, caregiver invite; has bottle/breastfeeding, solids, sleep + reminders, growth (WHO), doctor, diary, milk bank. Play listing = feature source of truth.
 - Amazon affiliate (T-055): locale without an Associates ID ships with no `.shop` cards and no disclosure (owner, 2026-12-01). Cards: `<a href="https://www.amazon.<tld>/s?k=…&tag=<ID>" rel="sponsored nofollow" target="_blank" data-track-amazon="<age>-<toy>">`; CSS `.shop` in styles.css, click → `Raffy Webpage - Amazon Link Clicked` (script.js). Card markup + photos `articles/images/toys/*.webp`: mockup `.lead/designs/T-055/articulo.html`.
 
 ## SEO / build
