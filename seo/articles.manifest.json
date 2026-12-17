@@ -49,6 +49,18 @@
       }
     },
     {
+      "id": "article_potty_training_readiness",
+      "type": "article",
+      "routes": {
+        "en": "/en/articles/potty-training-readiness-signs.html",
+        "es": "/es/articulos/cuando-quitar-panal-senales.html",
+        "fr": "/fr/articles/quand-enlever-couche-signes.html",
+        "pt": "/pt/artigos/quando-tirar-fralda-sinais.html",
+        "it": "/it/articoli/quando-togliere-pannolino-segnali.html",
+        "de": "/de/ratgeber/windel-abgewoehnen-anzeichen.html"
+      }
+    },
+    {
       "id": "article_toys_by_age",
       "type": "article",
       "routes": {
