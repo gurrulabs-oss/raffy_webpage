@@ -64,3 +64,6 @@ Learned gotchas, terse. Trim via a "Refresh knowledge" ticket.
 - Translation workers that regenerate files from a /tmp generator wipe seo_sync output and lead fixes (CSS dedupe): rerun `seo:all` after every fix round. es workers copied the template's duplicate `styles.css`/`article.css` links: grep `rel="stylesheet"` count.
 - Manifest ids are `article_<snake>`; `data-page-key` must equal it (worker invented a kebab id). aesan.gob.es PDFs time out on WebFetch; BfR PDFs CID-encoded (no text); gov.br/saude says honey <2 y (don't cite for 12 m rule).
 - Headless full-page shots: add `--virtual-time-budget=5000` or the article cover shoots blank.
+- Potty/toilet sources (T-080): AAP `healthychildren.org/.../toilet-training/Pages/the-right-age-to-toilet-train.aspx` (signs page 404s); NHS `nhs.uk/best-start-in-life/toddler/potty-training-your-child/` (old conditions pages removed). No real AEP En Familia page found.
+- CSS `content:"…"` text is not translated: use `attr(data-…)` set per locale. `perl -pi` on non-ASCII needs `-CSD` or fr "É" gets mangled.
+- Never `rm` files in `.lead/attachments/T-NNN/` you didn't create: owner's pasted images live there untracked (T-080 lost one).
