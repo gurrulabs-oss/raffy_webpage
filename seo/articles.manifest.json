@@ -445,6 +445,18 @@
       }
     },
     {
+      "id": "article_baby_journal",
+      "type": "article",
+      "routes": {
+        "en": "/en/articles/baby-journal-why-write.html",
+        "es": "/es/articulos/diario-bebe-por-que-escribir.html",
+        "fr": "/fr/articles/journal-bebe-pourquoi-ecrire.html",
+        "pt": "/pt/artigos/diario-do-bebe-por-que-escrever.html",
+        "it": "/it/articoli/diario-neonato-perche-scrivere.html",
+        "de": "/de/ratgeber/baby-tagebuch-warum-schreiben.html"
+      }
+    },
+    {
       "id": "article_first_vaccine",
       "type": "article",
       "routes": {

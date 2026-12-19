@@ -233,3 +233,31 @@
 .prose .rule { margin:1.4em 0 1.8em; padding:22px 24px; border-radius:var(--r-lg); background:var(--mint-100); font-family:var(--font-display); font-size:1.35rem; line-height:1.4; color:var(--mint-900); }
 .prose .rule span { display:block; margin-bottom:6px; font-family:var(--font); font-size:var(--fs-xs); font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--mint-700); }
 @media (max-width:560px) { .steps::before { left:21px; } .prose .steps > li { grid-template-columns:44px 1fr; gap:12px; } .steps .mark { width:44px; height:44px; border-radius:15px; } .appx.diapers .shot { width:112px; height:190px; } .steps .step-card { padding:14px; } .prose .rule { font-size:1.15rem; padding:18px; } }
+
+/* T-081 baby journal */
+.day-pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:1.4em 0; }
+.day-page { position:relative; background:#fffdf3; border:1px solid #efe6c8; border-radius:16px; padding:16px 18px 14px; background-image:repeating-linear-gradient(#fffdf3 0 31px,#e6e9f2 31px 32px); box-shadow:0 1px 2px rgba(40,50,40,.06); }
+.day-page .d { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 6px; font:600 italic 1.15rem/1.3 var(--font-display),Georgia,serif; color:#2f6e5b; }
+.day-page .mood { display:inline-flex; align-items:center; gap:6px; font:700 12px/1 var(--font),system-ui,sans-serif; font-style:normal; color:#55606a; background:#fff; border:1px solid #e5e8ee; border-radius:999px; padding:4px 10px 4px 4px; white-space:nowrap; flex:none; }
+.day-page .mood svg { width:22px; height:22px; }
+.day-page p { margin:0; line-height:32px; color:#3a3f44; font-size:1rem; }
+.day-page.good { border-color:#cfe9dc; }
+.day-page .tag-rescue { display:inline-block; margin-top:6px; font:700 11px/1.4 var(--font),system-ui,sans-serif; letter-spacing:.04em; text-transform:uppercase; color:#2b7a5b; background:#e6f4ec; border-radius:6px; padding:2px 8px; }
+.why-grid { display:grid; gap:12px; margin:1.2em 0 1.6em; }
+.why { background:linear-gradient(90deg,var(--g-bg),#fff 55%); border:1px solid var(--line); border-radius:var(--r-md); padding:18px 22px 16px 18px; display:grid; grid-template-columns:44px 1fr; column-gap:16px; align-items:start; box-shadow:0 1px 2px rgba(40,50,40,.05); }
+.why .ic { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:#fff; color:var(--g-fg); box-shadow:0 1px 3px rgba(29,47,111,.1); grid-row:span 3; }
+.why .ic svg { width:22px; height:22px; }
+.why h3 { font-family:var(--font-display); font-size:1.15rem; line-height:1.25; margin:0 0 .4em; color:var(--ink); }
+.why p { font-size:.95rem; line-height:1.6; margin:0; }
+.why .src { padding-top:8px; font-size:.75rem; color:var(--g-fg); font-weight:700; }
+.prompts { margin:1.6em 0; border-radius:20px; padding:22px 22px 18px; background:#fffdf3; border:1px solid #efe6c8; background-image:repeating-linear-gradient(#fffdf3 0 43px,#e6e9f2 43px 44px); background-position:0 70px; }
+.prompts .kicker { margin:0; font:800 12px/1.4 var(--font),system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#2b7a5b; }
+.prompts h3 { margin:2px 0 10px; font-family:var(--font-display),Georgia,serif; font-size:1.4rem; }
+.prompts ol { list-style:none; counter-reset:q; margin:0; padding:0; }
+.prompts li { counter-increment:q; display:flex; gap:12px; align-items:baseline; min-height:44px; padding:6px 0; font:600 italic 1.12rem/1.6 var(--font-display),Georgia,serif; color:#2f4f45; }
+.prompts li::before { content:counter(q); flex:0 0 26px; height:26px; border-radius:50%; background:#2b7a5b; color:#fff; font:800 13px/26px var(--font),system-ui,sans-serif; text-align:center; font-style:normal; }
+.prompts .foot { margin:8px 0 0; font-size:.92rem; color:#5d666e; }
+.appx.diary .shot { width:172px; height:300px; }
+.appx.diary .shot img { border-radius:22px; }
+@media (max-width:640px) { .why { grid-template-columns:1fr; } .why .ic { grid-row:auto; margin-bottom:10px; } .day-pair { grid-template-columns:1fr; } }
+@media (max-width:560px) { .appx.diary .shot { width:112px; height:196px; } }
