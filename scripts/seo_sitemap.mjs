@@ -163,7 +163,7 @@ function buildLlmsTxt() {
     "",
     ...section("App", ["- [Raffy on Google Play](https://play.google.com/store/apps/details?id=com.gurrulabs.raffy): Android baby tracker for sleep, feeding, growth, medicines and vaccines", ...homes])
   ];
-  const content = (l) => routes(l, ["library", "article"]);
+  const content = (l) => routes(l, ["product", "library", "article"]);
   out.push(...section("Free tools", toolsFirst("en").map(pageLine)));
   for (const l of locales) {
     const tools = l === "en" ? [] : toolsFirst(l);

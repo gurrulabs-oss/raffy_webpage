@@ -11,3 +11,8 @@ Article covers are photorealistic lifestyle photos, not illustrations.
 - Safety: babies shown in safe positions (safe sleep: on back, firm flat surface, no loose pillows near a sleeping baby; no baby asleep on a sofa).
 
 References: `articles/images/baby-teeth.png`, `articles/images/perdida-peso-recien-nacido.png`, `articles/images/percentil-bajo-bebe.png`.
+
+## Page UI style (Unai, 2026-12-20, T-082)
+
+- Feature cards: tinted soft backgrounds (mint, peach, lavender, sky, butter, pink) with two-tone icons on white, never flat white cards.
+- Steps use real images (Raffy icon, app screenshots), not just numbers. Show the Raffy logo wherever Raffy is named.

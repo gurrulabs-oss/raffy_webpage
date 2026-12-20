@@ -5,7 +5,6 @@ Learned gotchas, terse. Trim via a "Refresh knowledge" ticket.
 ## Owner decisions (Unai)
 - Mockups MUST go in `.lead/designs/T-NNN/*.html` (plural); the hub Design panel lists only that folder. Don't overwrite existing pages; assets via `../../../assets/...`.
 - No app chip in article heroes. Hero trust bullet "English, Español, Français, Português, Italiano" describes the APP; app not in Italian yet, owner chose no notice.
-- Mixpanel numbers before 2026-10-27 include local/preview traffic: treat as inflated until ~2026-11-24 (accepted, no fix).
 - Owner-editable page: copy to `.lead/designs/T-NNN/<name>.html` + assets, no `script.js`, `design: yes`, `contenteditable` + "Descargar HTML editado" blob download (lands in `~/Downloads/`).
 - Article covers 1200×630 (`sips --resampleWidth 1200` + `--cropToHeightWidth 630 1200`, `cwebp -q 80`). Card = `<div class="a-thumb"><img loading=lazy …webp>`; og/twitter/JSON-LD = PNG/JPG.
 - Diaper log EXISTS since app 1.7.0 (screen «Pañales»: pis/caca/both, today arc, «Anoche» view, history); captures in Parenting `.lead/mockup/app.html` `data-screen="Diapers…"` (base64 webp). Never promise vaccine tracking: app has NO vaccine log, sleep predictions, export, caregiver invite; has bottle/breastfeeding, solids, sleep + reminders, growth (WHO), doctor, diary, milk bank. Play listing = feature source of truth.
@@ -25,7 +24,7 @@ Learned gotchas, terse. Trim via a "Refresh knowledge" ticket.
 ## Analytics
 - Mixpanel (EU) starts only after consent (`localStorage raffy_analytics_consent`; banner covers mobile bottom ~200 px) and only on (www.)raffyparenting.com: test `track` via stub.
 - Event prefix `Raffy Webpage - `. New non-page-view events → `NON_PAGE_VIEW_EVENTS` in `scripts/analytics/mixpanel.mjs`. `withPlayReferrer` adds UTM at runtime: keep hrefs clean; CTAs need `data-cta-location`, pages `data-page-key` = manifest id.
-- `analytics:pull` ~13 min: run detached; creds in docs/analytics.md; offline `--fixtures scripts/analytics/fixtures --out /tmp/x`. GSC Sitemaps `indexed` always 0: use URL inspection.
+- `analytics:pull` ~13 min, run detached (docs/analytics.md). GSC Sitemaps `indexed` always 0: use URL inspection.
 
 ## Tools / growth maths
 - `tools/meal-planner.js` Node-importable (no top-level DOM); `meal:validate` must pass; dish gram edits can break macros.
@@ -45,20 +44,20 @@ Learned gotchas, terse. Trim via a "Refresh knowledge" ticket.
 - Translation workers miss short labels, FAQ JSON-LD, Play text, "checked"/`Home`, drift on study wording (diff vs es), and can leave double-encoded UTF-8 (T-081 pt `emergÃªncia`): `perl -ne 'print "$ARGV\n" if /\xc3\x83\xc2/'` on changed html.
 - `.lead/scratch/` gitignored, worker writes blocked: harnesses in `scripts/<area>/`, temp in `/tmp/t0NN-*`.
 - fr NBSP regex run on a whole locale also rewrites unrelated pages: limit it to files the ticket changes.
-- fr: fix spaces before `: ; ? !` / in « » with `(?<=\S) (?=[:;?!](\s|<|"|$))` → U+00A0; grep ` [:;?!]` = 0.
+- fr: spaces before `: ; ? !` and inside « » → U+00A0: `perl -CSD` with `(?<=\S) (?=[:;?!](\s|<|"|$))` and `\x{AB} `/` \x{BB}` (a literal « in the regex never matches); grep ` [:;?!]` = 0.
 - App UI labels: `/Users/unaidiaz-chiron/AndroidStudioProjects/Parenting/app/src/main/res/values{,-es,-fr,-pt}/strings.xml` (it/de quote English UI). Diary mood en = "Awful"…"Great" (es «Muy duro»), reviewers flag it wrongly.
 
 ## Research sources
 - Unfetchable/fake-200: cdc.gov, sbp.com.br, PubMed (use Europe PMC REST), aeped.es (any slug 200; real `www.aeped.es/enfamilia/...`), epicentro.iss.it, salute.gov.it, sante.gouv.fr, anses.fr (bot wall), EUR-Lex (no body via curl). Check bodies. healthychildren.org/cpsc.gov: WebFetch only (cpsc button-battery page 403 even there).
 - `reviewer` has no WebFetch: paste the worker's source quotes into its brief.
-- Play listing: `curl -sL '…details?id=com.gurrulabs.raffy&hl=en&gl=US'`.
+- Play listing: `curl -sL '…details?id=<pkg>&hl=en&gl=US'`; price-range lines in its HTML belong to "similar apps". Raffy's listing says only "photo diary": diary features come from app strings (`diary_*`). Sprout `com.mas.apps.baby`, Tinybeans `com.tinybeans`.
 
 ## Headless QA
 - CDP template `.lead/scratch/T-011/cdp.mjs` + `python3 -m http.server <port>`; seed consent 'denied' + Mixpanel stub via `Page.addScriptToEvaluateOnNewDocument`.
 - Use `Emulation.setDeviceMetricsOverride` (1280/390). Before full-page shots set `img.loading='eager'`, `scrollBehavior='auto'`, viewport height = page height.
 - Articles hubs: `section.topic` rows + `.menu-block`; new articles go in their topic row.
 - One-command shots (add `--virtual-time-budget=5000` or the cover shoots blank): `--headless=new --window-size` floors width at ~500 px; for 390 put the page in a 390px iframe centered in a 600px window, then `sips -c H 390` (sips `--cropOffset` is ignored, crops centre). Strip `loading="lazy"` in a temp copy first or below-fold images shoot blank.
-- Ports 8123/8142 may be stale. zsh: never name a loop var `path`.
+- zsh: never name a loop var `path`.
 - Parallel workers: forbid `seo:all`/`seo:sitemap`/`articles:readtime` (repo-wide rewrites race other workers); lead runs them once after.
 - Final page copies in `.lead/designs/T-NNN/`: prefix `final-*` (mockups already hold `styles.css`/`article.css`).
 - Translation workers that regenerate files from a /tmp generator wipe seo_sync output and lead fixes (CSS dedupe): rerun `seo:all` after every fix round. es workers copied the template's duplicate `styles.css`/`article.css` links: grep `rel="stylesheet"` count.
