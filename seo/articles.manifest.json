@@ -25,6 +25,30 @@
       }
     },
     {
+      "id": "product_diary",
+      "type": "product",
+      "routes": {
+        "en": "/en/baby-journal-app.html",
+        "es": "/es/app-diario-bebe.html",
+        "fr": "/fr/application-journal-bebe.html",
+        "pt": "/pt/app-diario-do-bebe.html",
+        "it": "/it/app-diario-neonato.html",
+        "de": "/de/babytagebuch-app.html"
+      }
+    },
+    {
+      "id": "article_best_journal_apps",
+      "type": "article",
+      "routes": {
+        "en": "/en/articles/best-baby-journal-apps.html",
+        "es": "/es/articulos/mejores-apps-diario-bebe.html",
+        "fr": "/fr/articles/meilleures-applis-journal-bebe.html",
+        "pt": "/pt/artigos/melhores-apps-diario-do-bebe.html",
+        "it": "/it/articoli/migliori-app-diario-neonato.html",
+        "de": "/de/ratgeber/beste-babytagebuch-apps.html"
+      }
+    },
+    {
       "id": "article_sleep_routine",
       "type": "article",
       "routes": {

@@ -32,8 +32,25 @@ anything else exits 1.
 
 ## Refresh comparison pages (quarterly)
 
-App comparison pages (manifest ids `article_best_tracker_android`, `article_huckleberry_alternatives`) quote competitor
+App comparison pages (manifest ids `article_best_tracker_android`, `article_huckleberry_alternatives`,
+`article_nara_alternatives`, `article_best_journal_apps`, `product_diary`) quote competitor
 prices, ratings, platforms and languages with a check date. Re-check them at least every 90 days: re-read each source
 (Play pages via `curl -sL '…details?id=<pkg>&hl=en&gl=US'`; WebFetch truncates them), update facts, check dates and
 screenshots in all 6 locales, and bump `dateModified`. The weekly run files a refresh ticket when the EN page's
 `dateModified` is more than 90 days old.
+
+## Comparisons, product pages and per-locale SEO (Unai, 2026-12-20, T-082)
+
+- **Raffy first and recommended** in every comparison or list: first column/position, «Recommended» badge, app icon
+  next to the name, Play button beside it, and say Raffy is our app.
+- **Honest comparison:** named apps, every cell from their Play listing/website with a check date; "Not stated"
+  (es «No indicado»), never "No", when the listing is silent; at least one row where Raffy doesn't win if true
+  (e.g. diary share/print). Include apps from the exact niche (e.g. Tinybeans for diaries), not only trackers.
+  Ads = Play's "Contains ads" flag only.
+- **SEO per locale, not translated:** each locale gets its own researched main term (Google autocomplete
+  `suggestqueries.google.com/complete/search?client=firefox&hl=<l>&q=…`, Play titles) in slug, title ≤ 60, meta,
+  H1/first paragraph and alts. A product page alone brings little traffic: pair it with a "best apps for …" list
+  article in the same ticket.
+- **Product pages** live at each locale root (manifest `type: "product"`, listed in llms.txt), not in Articles.
+- **Video:** muted looping clip hosted on the site above the fold (poster preloaded, < 1 MB, no autoplay under
+  reduced motion) and YouTube as a click-to-load cover (`youtube-nocookie.com`, nothing loads before the click).
