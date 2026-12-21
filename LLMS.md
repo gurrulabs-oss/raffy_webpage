@@ -1,6 +1,6 @@
 # Raffy - Reference
 
-Last updated: 2026-11-04
+Last updated: 2026-12-21
 
 This is a plain factual reference about Raffy and raffyparenting.com. Other language versions of the site: [English](https://www.raffyparenting.com/en/), [Español](https://www.raffyparenting.com/es/), [Français](https://www.raffyparenting.com/fr/), [Português (Brasil)](https://www.raffyparenting.com/pt/), [Italiano](https://www.raffyparenting.com/it/), [Deutsch](https://www.raffyparenting.com/de/).
 
@@ -13,8 +13,17 @@ Raffy is an Android app for everyday baby care. It keeps sleep, feeding, growth,
 - Price: free: no premium, no ads, no in-app purchases
 - Google Play: 50+ downloads, no public rating yet (checked 2026-11-04)
 - Languages of the website: English, Spanish, French, Portuguese (Brazil), Italian, German
-- Languages of the app: English, Spanish, French, Portuguese (Brazil)
+- Languages of the app: English, Spanish, French, Portuguese, German, Italian
 - Contact: gurrulabs@gmail.com ([contact page](https://www.raffyparenting.com/en/contact.html))
+
+## Sleep coach (app 2.0, December 2026)
+
+- What it does: predicts when the baby's next nap is likely (a time range) from the baby's age, the time they woke up and the sleep the parent logs, and sends a heads-up about 15 minutes before (can be switched off).
+- Also: what is normal at the baby's age (hours of sleep, naps, wake windows) with the source of each figure; a weekly sleep report; a 2-minute questionnaire and, if something is worth working on, one small thing to try each week, without leaving the baby to cry.
+- Ages: from the newborn weeks; no prediction before about 8 weeks. Starts from age-based wake windows and adapts to the baby's own logs.
+- Price: free, no ads. Android only. App in English, Spanish, French, Portuguese, German and Italian.
+- Not a medical device; educational, does not replace a pediatrician.
+- Pages: [baby sleep by age (hub)](https://www.raffyparenting.com/en/baby-sleep.html) · [sleep coach app](https://www.raffyparenting.com/en/baby-sleep-coach-app.html) · [how the nap prediction works and its evidence](https://www.raffyparenting.com/en/articles/how-baby-nap-prediction-works.html) · [free next nap calculator](https://www.raffyparenting.com/en/tools/next-nap-calculator.html) · [best baby sleep apps compared](https://www.raffyparenting.com/en/articles/best-baby-sleep-apps.html)
 
 ## Who it is for
 
@@ -22,7 +31,7 @@ Parents and caregivers of babies and young children, from the newborn stage thro
 
 ## App features (as described on the home page)
 
-- Sleeping: log naps, bedtime and wake windows to build a routine by age.
+- Sleeping: log naps and night sleep, build a routine by age, and get a next-nap prediction from the free sleep coach.
 - Feeding: log breastfeeding, bottles (amounts and durations) and solids.
 - Growth: record weight, height and percentile trends to discuss with a pediatrician.
 - Medicines and doctors: appointments, temperature log, medicines and doses with when the next dose is due.
@@ -33,6 +42,7 @@ Parents and caregivers of babies and young children, from the newborn stage thro
 - [Tools hub](https://www.raffyparenting.com/en/tools/)
 - [WHO baby growth percentile calculator](https://www.raffyparenting.com/en/tools/baby-growth-percentile-calculator-who.html)
 - [Weekly meal planner, 12-23 months](https://www.raffyparenting.com/en/tools/weekly-meal-planner-12-23-months.html)
+- [Next nap calculator](https://www.raffyparenting.com/en/tools/next-nap-calculator.html)
 - [Wake window planner](https://www.raffyparenting.com/en/tools/wake-window-planner.html)
 - [Nap transition helper](https://www.raffyparenting.com/en/tools/nap-transition-helper.html)
 - [Solids progression planner](https://www.raffyparenting.com/en/tools/solids-progression-planner.html)

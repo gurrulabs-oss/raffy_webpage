@@ -25,6 +25,30 @@
       }
     },
     {
+      "id": "sleep_hub",
+      "type": "product",
+      "routes": {
+        "en": "/en/baby-sleep.html",
+        "es": "/es/sueno-bebe.html",
+        "fr": "/fr/sommeil-bebe.html",
+        "pt": "/pt/sono-do-bebe.html",
+        "it": "/it/sonno-neonato.html",
+        "de": "/de/babyschlaf.html"
+      }
+    },
+    {
+      "id": "product_sleep_coach",
+      "type": "product",
+      "routes": {
+        "en": "/en/baby-sleep-coach-app.html",
+        "es": "/es/app-coach-sueno-bebe.html",
+        "fr": "/fr/application-coach-sommeil-bebe.html",
+        "pt": "/pt/app-coach-sono-bebe.html",
+        "it": "/it/app-coach-sonno-neonato.html",
+        "de": "/de/baby-schlafcoach-app.html"
+      }
+    },
+    {
       "id": "product_diary",
       "type": "product",
       "routes": {
@@ -46,6 +70,30 @@
         "pt": "/pt/artigos/melhores-apps-diario-do-bebe.html",
         "it": "/it/articoli/migliori-app-diario-neonato.html",
         "de": "/de/ratgeber/beste-babytagebuch-apps.html"
+      }
+    },
+    {
+      "id": "article_sleep_coach_evidence",
+      "type": "article",
+      "routes": {
+        "en": "/en/articles/how-baby-nap-prediction-works.html",
+        "es": "/es/articulos/como-funciona-prediccion-siestas-bebe.html",
+        "fr": "/fr/articles/comment-fonctionne-prediction-siestes-bebe.html",
+        "pt": "/pt/artigos/como-funciona-previsao-sonecas-bebe.html",
+        "it": "/it/articoli/come-funziona-previsione-pisolini-neonato.html",
+        "de": "/de/ratgeber/wie-funktioniert-schlafvorhersage-baby.html"
+      }
+    },
+    {
+      "id": "article_best_sleep_apps",
+      "type": "article",
+      "routes": {
+        "en": "/en/articles/best-baby-sleep-apps.html",
+        "es": "/es/articulos/mejores-apps-sueno-bebe.html",
+        "fr": "/fr/articles/meilleures-applis-sommeil-bebe.html",
+        "pt": "/pt/artigos/melhores-apps-sono-bebe.html",
+        "it": "/it/articoli/migliori-app-sonno-neonato.html",
+        "de": "/de/ratgeber/beste-baby-schlaf-apps.html"
       }
     },
     {
@@ -346,6 +394,18 @@
         "pt": "/pt/ferramentas/ajudante-transicao-sonecas.html",
         "it": "/it/strumenti/transizione-pisolini-neonato.html",
         "de": "/de/tools/tagschlaf-uebergang-baby.html"
+      }
+    },
+    {
+      "id": "tool_next_nap",
+      "type": "tool",
+      "routes": {
+        "en": "/en/tools/next-nap-calculator.html",
+        "es": "/es/herramientas/calculadora-proxima-siesta.html",
+        "fr": "/fr/outils/calculateur-prochaine-sieste.html",
+        "pt": "/pt/ferramentas/calculadora-proxima-soneca.html",
+        "it": "/it/strumenti/calcolatore-prossimo-pisolino.html",
+        "de": "/de/tools/naechster-schlaf-rechner-baby.html"
       }
     },
     {

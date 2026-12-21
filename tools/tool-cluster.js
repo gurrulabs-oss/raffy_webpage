@@ -132,6 +132,7 @@ const TRACKING_LANGUAGES = ["en", "es", "fr", "pt", "it", "de"];
 const TOOL_NAMES = {
   wake: "Wake Window Planner",
   nap: "Nap Transition Helper",
+  nextnap: "Next Nap",
   feeding: "Feeding Quantity Estimator",
   diaper: "Diaper Output Tracker",
   solids: "Solids Progression Planner",
