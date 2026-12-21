@@ -22,6 +22,7 @@
 .s-hero .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 24px 0 18px; }
 .btn-night { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: var(--r-pill); background: var(--grad); color: #fff; font-weight: 800; text-decoration: none; box-shadow: 0 10px 24px -12px rgba(63, 50, 170, .7); }
 .btn-night:hover { filter: brightness(1.08); }
+.prose a.btn-night, .prose a.btn-night:visited { color: #fff; } /* .prose a (styles.css) recolours it navy */
 .btn-ghost { display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: var(--r-pill); background: #fff; color: var(--lav-ink); font-weight: 800; text-decoration: none; border: 1px solid var(--lav-200); }
 
 .coach-stage { position: relative; display: grid; place-items: center; min-height: 420px; }
@@ -84,6 +85,7 @@
 .age dt { font-size: var(--fs-xs); font-weight: 800; color: var(--ink-3); }
 .age dd { margin: 2px 0 0; font-weight: 800; font-size: 1.125rem; color: var(--ink); }
 .age dd small { display: block; font-weight: 600; font-size: var(--fs-xs); color: var(--ink-3); }
+.age dd small a { color: inherit; text-decoration: underline; }
 .tag-ev, .tag-pr { font-size: 11px; font-weight: 800; border-radius: 6px; padding: 1px 6px; margin-left: 4px; vertical-align: 1px; }
 .tag-ev { background: #e2f5ec; color: #1f6b4f; }
 .tag-pr { background: #fff0dc; color: #8a4f12; }

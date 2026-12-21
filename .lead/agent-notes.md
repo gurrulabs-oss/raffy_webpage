@@ -4,10 +4,10 @@ Learned gotchas, terse. Trim via a "Refresh knowledge" ticket.
 
 ## Owner decisions (Unai)
 - Mockups MUST go in `.lead/designs/T-NNN/*.html` (plural); the hub Design panel lists only that folder. Don't overwrite existing pages; assets via `../../../assets/...`.
-- No app chip in article heroes. Hero trust bullet "English, Español, Français, Português, Italiano" describes the APP; app not in Italian yet, owner chose no notice.
+- No app chip in article heroes. App is in 6 languages (en es fr pt de it) since Nov 2026 (Parenting T-026); old pages may still say 4 or "not yet in Italian" (it Nara article still does).
 - Owner-editable page: copy to `.lead/designs/T-NNN/<name>.html` + assets, no `script.js`, `design: yes`, `contenteditable` + "Descargar HTML editado" blob download (lands in `~/Downloads/`).
 - Article covers 1200×630 (`sips --resampleWidth 1200` + `--cropToHeightWidth 630 1200`, `cwebp -q 80`). Card = `<div class="a-thumb"><img loading=lazy …webp>`; og/twitter/JSON-LD = PNG/JPG.
-- Diaper log EXISTS since app 1.7.0 (screen «Pañales»: pis/caca/both, today arc, «Anoche» view, history); captures in Parenting `.lead/mockup/app.html` `data-screen="Diapers…"` (base64 webp). Never promise vaccine tracking: app has NO vaccine log, sleep predictions, export, caregiver invite; has bottle/breastfeeding, solids, sleep + reminders, growth (WHO), doctor, diary, milk bank. Play listing = feature source of truth.
+- Diaper log EXISTS since app 1.7.0 (screen «Pañales»: pis/caca/both, today arc, «Anoche» view, history); captures in Parenting `.lead/mockup/app.html` `data-screen="Diapers…"` (base64 webp). Never promise vaccine tracking: app has NO vaccine log, export, caregiver invite; since 2.0.0 (Dec 2026) it HAS a free sleep coach (next-nap range + ~15 min heads-up, what's normal by age, weekly report, questionnaire + one thing/week, no cry-it-out); has bottle/breastfeeding, solids, sleep + reminders, growth (WHO), doctor, diary, milk bank. Play listing = feature source of truth.
 - Amazon affiliate (T-055): locale without an Associates ID ships with no `.shop` cards and no disclosure (owner, 2026-12-01). Cards: `<a href="https://www.amazon.<tld>/s?k=…&tag=<ID>" rel="sponsored nofollow" target="_blank" data-track-amazon="<age>-<toy>">`; CSS `.shop` in styles.css, click → `Raffy Webpage - Amazon Link Clicked` (script.js). Card markup + photos `articles/images/toys/*.webp`: mockup `.lead/designs/T-055/articulo.html`.
 
 ## SEO / build
@@ -27,6 +27,7 @@ Learned gotchas, terse. Trim via a "Refresh knowledge" ticket.
 - `analytics:pull` ~13 min, run detached (docs/analytics.md). GSC Sitemaps `indexed` always 0: use URL inspection.
 
 ## Tools / growth maths
+- Sleep section (T-087): `sleep.css`/`sleep.js` load only on the 5 sleep page groups. `tools/next-nap.js` = app's age-table prior ('mid'), `nap:validate`; app guide figures live in Parenting `SleepGuideTable.kt` (12–24 m wake window = Raffy's own estimate). Coach facts: Parenting `app/src/main/play/listings/*/full-description.txt` when the live listing lags a release.
 - `tools/meal-planner.js` Node-importable (no top-level DOM); `meal:validate` must pass; dish gram edits can break macros.
 - Growth guards: `npm run growth:audit`, `node scripts/growth/same-outputs.mjs --base main`, `check-range-level.mjs`. `tools/who-lms-data.json` only via `npm run growth:build-lms` + bump `?v=N`. WHO: restricted z beyond ±3 weight-for-age only; length table if age < 731 d.
 - Date picker moves `name` to hidden ISO input: set `input[name=birth_date]`, submit `[data-percentile-form]`. 30.4375 days/month. de inputs `type=text inputmode=decimal`.
@@ -58,6 +59,7 @@ Learned gotchas, terse. Trim via a "Refresh knowledge" ticket.
 - Articles hubs: `section.topic` rows + `.menu-block`; new articles go in their topic row.
 - One-command shots (add `--virtual-time-budget=5000` or the cover shoots blank): `--headless=new --window-size` floors width at ~500 px; for 390 put the page in a 390px iframe centered in a 600px window, then `sips -c H 390` (sips `--cropOffset` is ignored, crops centre). Strip `loading="lazy"` in a temp copy first or below-fold images shoot blank.
 - zsh: never name a loop var `path`.
+- Long shared worker brief: write it to `/tmp/t0NN/brief-<loc>.md` and prompt "read and follow"; one sed per locale.
 - Parallel workers: forbid `seo:all`/`seo:sitemap`/`articles:readtime` (repo-wide rewrites race other workers); lead runs them once after.
 - Final page copies in `.lead/designs/T-NNN/`: prefix `final-*` (mockups already hold `styles.css`/`article.css`).
 - Translation workers that regenerate files from a /tmp generator wipe seo_sync output and lead fixes (CSS dedupe): rerun `seo:all` after every fix round. es workers copied the template's duplicate `styles.css`/`article.css` links: grep `rel="stylesheet"` count.
