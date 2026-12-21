@@ -157,14 +157,19 @@ function buildLlmsTxt() {
   const out = [
     "# Raffy",
     "",
-    "> Raffy is a free Android app for baby care (sleep, feeding, growth, medicines and vaccines) made by Gurru Labs. raffyparenting.com is its website, with free parenting articles and calculators in English, Spanish, French, Brazilian Portuguese, Italian and German. Content is educational and non-diagnostic.",
+    "> Raffy is a free Android app for baby care (sleep tracking with a sleep coach that predicts the next nap, feeding, growth, health notes) made by Gurru Labs. raffyparenting.com is its website, with free parenting articles and calculators in English, Spanish, French, Brazilian Portuguese, Italian and German. Content is educational and non-diagnostic.",
     "",
     "The app is available only on Google Play. The website has no accounts; tools run in the browser. Each page exists in six language versions with translated URLs.",
     "",
-    ...section("App", ["- [Raffy on Google Play](https://play.google.com/store/apps/details?id=com.gurrulabs.raffy): Android baby tracker for sleep, feeding, growth, medicines and vaccines", ...homes])
+    ...section("App", ["- [Raffy on Google Play](https://play.google.com/store/apps/details?id=com.gurrulabs.raffy): Android baby tracker with a free sleep coach (next-nap prediction), feeding, growth and health log", ...homes])
   ];
-  const content = (l) => routes(l, ["product", "library", "article"]);
-  out.push(...section("Free tools", toolsFirst("en").map(pageLine)));
+  // Sleep section (T-087): en sleep pages listed once here, not again in the en tools/articles sections.
+  const SLEEP_IDS = ["sleep_hub", "product_sleep_coach", "article_sleep_coach_evidence", "tool_next_nap", "article_best_sleep_apps"];
+  const sleepEn = SLEEP_IDS.map((id) => manifest.pages.find((p) => p.id === id).routes.en);
+  const notSleepEn = (r) => !sleepEn.includes(r);
+  const content = (l) => routes(l, ["product", "library", "article"]).filter(l === "en" ? notSleepEn : () => true);
+  out.push(...section("Free tools", toolsFirst("en").filter(notSleepEn).map(pageLine)));
+  out.push(...section("Sleep", sleepEn.map(pageLine)));
   for (const l of locales) {
     const tools = l === "en" ? [] : toolsFirst(l);
     out.push(...section(l === "en" ? "Articles (English)" : config.locales[l].name, [...tools, ...content(l)].map(pageLine)));

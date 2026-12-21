@@ -9,6 +9,7 @@
     "seo:indexnow": "node scripts/indexnow.mjs",
     "seo:all": "npm run seo:sync && npm run seo:sitemap && npm run seo:validate",
     "meal:validate": "node scripts/meal_planner_validate.mjs",
+    "nap:validate": "node tools/next-nap.js --self-test",
     "analytics:pull": "node scripts/analytics/all.mjs",
     "analytics:report": "node scripts/analytics/report.mjs",
     "analytics:audit": "node scripts/analytics/site-audit.mjs",

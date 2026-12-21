@@ -29,3 +29,6 @@ jobs:
 
       - name: Validate meal planner
         run: node scripts/meal_planner_validate.mjs
+
+      - name: Validate next-nap calculator
+        run: node tools/next-nap.js --self-test
