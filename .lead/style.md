@@ -15,4 +15,5 @@ References: `articles/images/baby-teeth.png`, `articles/images/perdida-peso-reci
 ## Page UI style (Unai, 2026-12-20, T-082)
 
 - Feature cards: tinted soft backgrounds (mint, peach, lavender, sky, butter, pink) with two-tone icons on white, never flat white cards.
+- No emoji as icons; app screenshots sit inside a bounded tinted card (phone peeking from its edge), never floating on open white, and a series shows its count (1/4…) so readers know there are more (Unai, 2026-12-21, T-087).
 - Steps use real images (Raffy icon, app screenshots), not just numbers. Show the Raffy logo wherever Raffy is named.
