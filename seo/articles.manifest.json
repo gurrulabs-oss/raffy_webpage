@@ -145,6 +145,66 @@
       }
     },
     {
+      "id": "article_sleep_regressions",
+      "type": "article",
+      "routes": {
+        "en": "/en/articles/baby-sleep-regressions-by-age.html",
+        "es": "/es/articulos/regresion-sueno-bebe-por-edad.html",
+        "fr": "/fr/articles/regression-sommeil-bebe-par-age.html",
+        "pt": "/pt/artigos/regressao-sono-bebe-por-idade.html",
+        "it": "/it/articoli/regressione-sonno-neonato-per-eta.html",
+        "de": "/de/ratgeber/schlafregression-baby-nach-alter.html"
+      }
+    },
+    {
+      "id": "article_sleep_regression_4m",
+      "type": "article",
+      "routes": {
+        "en": "/en/articles/4-month-sleep-regression.html",
+        "es": "/es/articulos/regresion-sueno-4-meses.html",
+        "fr": "/fr/articles/regression-sommeil-4-mois.html",
+        "pt": "/pt/artigos/regressao-sono-4-meses.html",
+        "it": "/it/articoli/regressione-sonno-4-mesi.html",
+        "de": "/de/ratgeber/schlafregression-4-monate.html"
+      }
+    },
+    {
+      "id": "article_sleep_regression_8m",
+      "type": "article",
+      "routes": {
+        "en": "/en/articles/8-month-sleep-regression.html",
+        "es": "/es/articulos/regresion-sueno-8-meses.html",
+        "fr": "/fr/articles/regression-sommeil-8-mois.html",
+        "pt": "/pt/artigos/regressao-sono-8-meses.html",
+        "it": "/it/articoli/regressione-sonno-8-mesi.html",
+        "de": "/de/ratgeber/schlafregression-8-monate.html"
+      }
+    },
+    {
+      "id": "article_sleep_regression_12m",
+      "type": "article",
+      "routes": {
+        "en": "/en/articles/12-month-sleep-regression.html",
+        "es": "/es/articulos/regresion-sueno-12-meses.html",
+        "fr": "/fr/articles/regression-sommeil-12-mois.html",
+        "pt": "/pt/artigos/regressao-sono-12-meses.html",
+        "it": "/it/articoli/regressione-sonno-12-mesi.html",
+        "de": "/de/ratgeber/schlafregression-12-monate.html"
+      }
+    },
+    {
+      "id": "article_sleep_regression_18m",
+      "type": "article",
+      "routes": {
+        "en": "/en/articles/18-month-sleep-regression.html",
+        "es": "/es/articulos/regresion-sueno-18-meses.html",
+        "fr": "/fr/articles/regression-sommeil-18-mois.html",
+        "pt": "/pt/artigos/regressao-sono-18-meses.html",
+        "it": "/it/articoli/regressione-sonno-18-mesi.html",
+        "de": "/de/ratgeber/schlafregression-18-monate.html"
+      }
+    },
+    {
       "id": "article_crib_to_bed",
       "type": "article",
       "routes": {
