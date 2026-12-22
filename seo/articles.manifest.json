@@ -109,6 +109,42 @@
       }
     },
     {
+      "id": "article_sleep_schedule_4m",
+      "type": "article",
+      "routes": {
+        "en": "/en/articles/4-month-old-sleep-schedule.html",
+        "es": "/es/articulos/horario-sueno-bebe-4-meses.html",
+        "fr": "/fr/articles/sommeil-bebe-4-mois-journee-type.html",
+        "pt": "/pt/artigos/rotina-sono-bebe-4-meses.html",
+        "it": "/it/articoli/routine-sonno-neonato-4-mesi.html",
+        "de": "/de/ratgeber/schlafplan-baby-4-monate.html"
+      }
+    },
+    {
+      "id": "article_sleep_schedule_6m",
+      "type": "article",
+      "routes": {
+        "en": "/en/articles/6-month-old-sleep-schedule.html",
+        "es": "/es/articulos/horario-sueno-bebe-6-meses.html",
+        "fr": "/fr/articles/sommeil-bebe-6-mois-journee-type.html",
+        "pt": "/pt/artigos/rotina-sono-bebe-6-meses.html",
+        "it": "/it/articoli/routine-sonno-neonato-6-mesi.html",
+        "de": "/de/ratgeber/schlafplan-baby-6-monate.html"
+      }
+    },
+    {
+      "id": "article_sleep_schedule_9m",
+      "type": "article",
+      "routes": {
+        "en": "/en/articles/9-month-old-sleep-schedule.html",
+        "es": "/es/articulos/horario-sueno-bebe-9-meses.html",
+        "fr": "/fr/articles/sommeil-bebe-9-mois-journee-type.html",
+        "pt": "/pt/artigos/rotina-sono-bebe-9-meses.html",
+        "it": "/it/articoli/routine-sonno-neonato-9-mesi.html",
+        "de": "/de/ratgeber/schlafplan-baby-9-monate.html"
+      }
+    },
+    {
       "id": "article_crib_to_bed",
       "type": "article",
       "routes": {
