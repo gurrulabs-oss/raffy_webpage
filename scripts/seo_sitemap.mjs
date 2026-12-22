@@ -164,7 +164,7 @@ function buildLlmsTxt() {
     ...section("App", ["- [Raffy on Google Play](https://play.google.com/store/apps/details?id=com.gurrulabs.raffy): Android baby tracker with a free sleep coach (next-nap prediction), feeding, growth and health log", ...homes])
   ];
   // Sleep section (T-087): en sleep pages listed once here, not again in the en tools/articles sections.
-  const SLEEP_IDS = ["sleep_hub", "product_sleep_coach", "article_sleep_coach_evidence", "tool_next_nap", "article_best_sleep_apps"];
+  const SLEEP_IDS = ["sleep_hub", "product_sleep_coach", "article_sleep_coach_evidence", "tool_next_nap", "article_sleep_schedule_4m", "article_sleep_schedule_6m", "article_sleep_schedule_9m", "article_best_sleep_apps"];
   const sleepEn = SLEEP_IDS.map((id) => manifest.pages.find((p) => p.id === id).routes.en);
   const notSleepEn = (r) => !sleepEn.includes(r);
   const content = (l) => routes(l, ["product", "library", "article"]).filter(l === "en" ? notSleepEn : () => true);

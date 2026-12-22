@@ -27,7 +27,7 @@ Learned gotchas, terse. Trim via a "Refresh knowledge" ticket.
 - `analytics:pull` ~13 min, run detached (docs/analytics.md). GSC Sitemaps `indexed` always 0: use URL inspection.
 
 ## Tools / growth maths
-- Sleep section (T-087): `sleep.css`/`sleep.js` load only on the 5 sleep page groups. `tools/next-nap.js` = app's age-table prior ('mid'), `nap:validate`; app guide figures live in Parenting `SleepGuideTable.kt` (12–24 m wake window = Raffy's own estimate). Coach facts: Parenting `app/src/main/play/listings/*/full-description.txt` when the live listing lags a release.
+- Sleep section (T-087): `sleep.css`/`sleep.js` load only on the 8 sleep page groups; the 4, 6 and 9-month pages are generated: edit `scripts/articles/sleep-months/<locale>.mjs`, not the HTML. `tools/next-nap.js` = app's age-table prior ('mid'), `nap:validate`; app guide figures live in Parenting `SleepGuideTable.kt` (12–24 m wake window = Raffy's own estimate). Coach facts: Parenting `app/src/main/play/listings/*/full-description.txt` when the live listing lags a release.
 - `tools/meal-planner.js` Node-importable (no top-level DOM); `meal:validate` must pass; dish gram edits can break macros.
 - Growth guards: `npm run growth:audit`, `node scripts/growth/same-outputs.mjs --base main`, `check-range-level.mjs`. `tools/who-lms-data.json` only via `npm run growth:build-lms` + bump `?v=N`. WHO: restricted z beyond ±3 weight-for-age only; length table if age < 731 d.
 - Date picker moves `name` to hidden ISO input: set `input[name=birth_date]`, submit `[data-percentile-form]`. 30.4375 days/month. de inputs `type=text inputmode=decimal`.
