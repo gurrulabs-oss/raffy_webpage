@@ -53,7 +53,7 @@ const U = {
 const SOURCES = {
   guide: ["scher", "crawl", "wein", "front", "penn", "aap", "nhs", "sep", "teeth", "aapToys", "sids", "apnea", "urgent", "sf", "sf18", "cc", "upmc", "hl12"],
   4: ["aap", "cc", "sf", "front", "solids", "swaddle", "upmc", "sids", "apnea", "urgent"],
-  8: ["scher", "crawl", "sep", "aapSep", "upmc", "sids", "apnea", "urgent"],
+  8: ["scher", "crawl", "wein", "sep", "aapSep", "upmc", "sids", "apnea", "urgent"],
   12: ["scher", "upmc", "hl12", "teeth", "sids", "apnea", "urgent"],
   18: ["sep", "aap15", "sf18", "wein", "galland", "upmc", "ccCrib", "terrors", "sids", "apnea", "urgent"],
 };
@@ -64,7 +64,7 @@ const BADGE = { 4: "4", 8: "8–10", 12: "12", 18: "18" };
 // next-nap example: wake time used on the 4 and 12 month pages
 const WOKE = { 4: "9:30", 12: "10:30" };
 // what weighs at each age (4, 8–10, 12, 18): 2 = main, 1 = also, 0 = no. Rows are named in the locale file.
-const MATRIX = [[2, 0, 0, 0], [0, 2, 1, 1], [0, 2, 1, 2], [1, 1, 2, 1], [0, 0, 0, 2]];
+const MATRIX = [[2, 0, 0, 0], [0, 2, 1, 0], [0, 2, 0, 2], [1, 1, 2, 1], [0, 0, 0, 2]];
 const CHART = [[3, 46], [6, 39], [9, 58], [12, 55]];
 const CAUSE_MAIN = { 4: [1, 0, 0], 8: [1, 1, 0], 12: [1, 0, 0], 18: [1, 1, 0] };
 const OWN_ID = { 4: "naps", 8: "when", 12: "one-nap", 18: "crib" };
