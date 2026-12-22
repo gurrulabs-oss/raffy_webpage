@@ -127,7 +127,7 @@ export default (h) => {
           h2: "Ce qui change dans le sommeil à 4 mois",
           p: "Vers cet âge, les cycles de sommeil commencent à devenir réguliers.",
           stat: { n: "≈ 4", unit: "mois", p: `Jusqu'à cet âge environ, les bébés n'ont pas de cycles de sommeil réguliers, selon l'${h.ext("aapSleep", "Académie américaine de pédiatrie")}. Le vôtre peut y arriver un peu plus tôt ou plus tard.` },
-          after: `Certains bébés se réveillent plus souvent parce qu'ils commencent à se réveiller complètement entre deux cycles ; beaucoup de gens appellent cela une « régression ». ${PR}`,
+          after: `Certains bébés se réveillent plus souvent parce qu'ils commencent à se réveiller complètement entre deux cycles ; beaucoup de gens appellent cela la <a href="regression-sommeil-4-mois.html">régression du sommeil à 4 mois</a>. ${PR}`,
         },
         short: {
           h2: "Siestes courtes à 4 mois : rien à corriger",
@@ -212,7 +212,7 @@ export default (h) => {
           h2: "Il pleure quand vous quittez la chambre",
           p: `C'est en général l'angoisse de la séparation, fréquente entre 6 mois et 3 ans (${h.ext("nhsSep", "NHS")}).`,
           li: ["<strong>En journée :</strong> jouez à « coucou » et entraînez-vous à de très courtes séparations, un peu plus longues à chaque fois.", "<strong>Au coucher :</strong> dites-lui au revoir avec calme et tendresse.", "<strong>Si votre bébé pleure :</strong> allez le voir. Inutile de le laisser pleurer."],
-          after: "Le NHS suggère aussi de lui laisser quelque chose qui porte votre odeur. Ne le faites qu'en journée, avec quelqu'un qui surveille : rien ne doit traîner dans le lit. Si votre bébé est très angoissé, parlez-en à votre pédiatre.",
+          after: "Le NHS suggère aussi de lui laisser quelque chose qui porte votre odeur. Ne le faites qu'en journée, avec quelqu'un qui surveille : rien ne doit traîner dans le lit. Si votre bébé est très angoissé, parlez-en à votre pédiatre. Beaucoup de parents appellent cette période la <a href=\"regression-sommeil-8-mois.html\">régression du sommeil à 8 mois</a>.",
         },
         short: {
           h2: "Siestes courtes à 9 mois",

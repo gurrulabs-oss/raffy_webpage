@@ -118,7 +118,7 @@ export default (h) => {
           h2: "O que muda no sono aos 4 meses",
           p: "Por volta dessa idade, os ciclos de sono começam a ficar regulares.",
           stat: { n: "≈ 4", unit: "meses", p: `Até mais ou menos essa idade, os bebês não têm ciclos de sono regulares, segundo a ${h.ext("aapSleep", "Academia Americana de Pediatria")}. O seu pode chegar lá um pouco antes ou depois.` },
-          after: `Alguns bebês acordam mais porque passam a despertar de vez entre um ciclo e outro; muita gente chama isso de “regressão”. ${PR}`,
+          after: `Alguns bebês acordam mais porque passam a despertar de vez entre um ciclo e outro; muita gente chama isso de <a href="regressao-sono-4-meses.html">regressão do sono dos 4 meses</a>. ${PR}`,
         },
         short: {
           h2: "Sonecas curtas aos 4 meses: não há o que consertar",
@@ -203,7 +203,7 @@ export default (h) => {
           h2: "Choro quando você sai do quarto",
           p: `Geralmente é ansiedade de separação, comum entre os 6 meses e os 3 anos (${h.ext("nhsSep", "NHS")}).`,
           li: ["<strong>Durante o dia:</strong> brinque de “Cadê? Achou!” e treine separações bem curtas, um pouco mais longas a cada vez.", "<strong>Na hora de dormir:</strong> despeça-se com calma e carinho.", "<strong>Se o bebê chorar:</strong> vá até ele. Não é preciso deixar chorando."],
-          after: "O NHS também sugere deixar com ele algo com o seu cheiro. Faça isso só de dia e com alguém olhando: não deve haver nada solto no berço. Se o bebê ficar muito angustiado, fale com o pediatra.",
+          after: "O NHS também sugere deixar com ele algo com o seu cheiro. Faça isso só de dia e com alguém olhando: não deve haver nada solto no berço. Se o bebê ficar muito angustiado, fale com o pediatra. Muitos pais conhecem essa fase como a <a href=\"regressao-sono-8-meses.html\">regressão do sono dos 8 meses</a>.",
         },
         short: {
           h2: "Sonecas curtas aos 9 meses",

@@ -121,7 +121,7 @@ export default (h) => {
           h2: "What changes in sleep at 4 months",
           p: "Around this age, sleep cycles start to become regular.",
           stat: { n: "≈ 4", unit: "months", p: `Until about this age, babies do not have regular sleep cycles, according to the ${h.ext("aapSleep", "American Academy of Pediatrics")}. Yours may get there a little earlier or later.` },
-          after: `Some babies wake more often because they start to wake fully between cycles; many people call this a "regression". ${PR}`,
+          after: `Some babies wake more often because they start to wake fully between cycles; many people call this the <a href="4-month-sleep-regression.html">4-month sleep regression</a>. ${PR}`,
         },
         short: {
           h2: "Short naps at 4 months: nothing to fix",
@@ -206,7 +206,7 @@ export default (h) => {
           h2: "Crying when you leave the room",
           p: `This is usually separation anxiety, common between 6 months and 3 years (${h.ext("nhsSep", "NHS")}).`,
           li: ["<strong>In the daytime:</strong> play peek-a-boo and practice very short separations, a little longer each time.", "<strong>At bedtime:</strong> say goodbye calmly and warmly.", "<strong>If your baby cries:</strong> go to them. There is no need to leave them crying."],
-          after: "The NHS also suggests leaving them something that smells of you. Do that only in the daytime with someone watching: there should be nothing loose in the crib. If your baby is very distressed, talk to your pediatrician.",
+          after: "The NHS also suggests leaving them something that smells of you. Do that only in the daytime with someone watching: there should be nothing loose in the crib. If your baby is very distressed, talk to your pediatrician. Many parents know this stage as the <a href=\"8-month-sleep-regression.html\">8 month sleep regression</a>.",
         },
         short: {
           h2: "Short naps at 9 months",

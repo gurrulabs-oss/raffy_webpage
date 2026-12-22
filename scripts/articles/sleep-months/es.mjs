@@ -118,7 +118,7 @@ export default (h) => {
           h2: "Qué cambia en su sueño a los 4 meses",
           p: "Hacia esta edad sus ciclos de sueño empiezan a ser regulares.",
           stat: { n: "≈ 4", unit: "meses", p: `Hasta esta edad, más o menos, los bebés no tienen ciclos de sueño regulares, según la ${h.ext("aapSleep", "Academia Americana de Pediatría")}. El tuyo puede ir algo antes o después.` },
-          after: `Algunos bebés se despiertan más porque empiezan a desvelarse del todo entre un ciclo y otro; mucha gente lo llama «regresión». ${PR}`,
+          after: `Algunos bebés se despiertan más porque empiezan a desvelarse del todo entre un ciclo y otro; mucha gente lo llama <a href="regresion-sueno-4-meses.html">regresión del sueño de los 4 meses</a>. ${PR}`,
         },
         short: {
           h2: "Siestas cortas a los 4 meses: no hay nada que arreglar",
@@ -203,7 +203,7 @@ export default (h) => {
           h2: "Llora cuando sales de la habitación",
           p: `Suele ser ansiedad por separación, habitual entre los 6 meses y los 3 años (${h.ext("nhsSep", "NHS")}).`,
           li: ["<strong>De día:</strong> juega al cucú y practica separaciones muy cortas, cada vez un poco más largas.", "<strong>Al acostarlo:</strong> despídete con calma y con cariño.", "<strong>Si llora:</strong> ve con él. No hace falta dejarle llorar."],
-          after: "El NHS también propone dejarle algo con tu olor. Hazlo solo de día y con alguien delante: en la cuna no debe haber objetos sueltos. Si le angustia mucho, coméntalo con tu pediatra.",
+          after: "El NHS también propone dejarle algo con tu olor. Hazlo solo de día y con alguien delante: en la cuna no debe haber objetos sueltos. Si le angustia mucho, coméntalo con tu pediatra. Muchos padres conocen esta etapa como la <a href=\"regresion-sueno-8-meses.html\">regresión del sueño de los 8 meses</a>.",
         },
         short: {
           h2: "Si las siestas son cortas a los 9 meses",

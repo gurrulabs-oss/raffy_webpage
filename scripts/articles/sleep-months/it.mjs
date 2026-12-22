@@ -118,7 +118,7 @@ export default (h) => {
           h2: "Cosa cambia nel sonno a 4 mesi",
           p: "Intorno a questa età i cicli di sonno cominciano a diventare regolari.",
           stat: { n: "≈ 4", unit: "mesi", p: `Fino a circa questa età i bambini non hanno cicli di sonno regolari, secondo l'${h.ext("aapSleep", "Accademia Americana di Pediatria")}. Il tuo potrebbe arrivarci un po' prima o un po' dopo.` },
-          after: `Alcuni bambini si svegliano più spesso perché cominciano a svegliarsi del tutto tra un ciclo e l'altro; molti la chiamano “regressione”. ${PR}`,
+          after: `Alcuni bambini si svegliano più spesso perché cominciano a svegliarsi del tutto tra un ciclo e l'altro; molti la chiamano <a href="regressione-sonno-4-mesi.html">regressione del sonno dei 4 mesi</a>. ${PR}`,
         },
         short: {
           h2: "Pisolini brevi a 4 mesi: niente da correggere",
@@ -203,7 +203,7 @@ export default (h) => {
           h2: "Piange quando esci dalla stanza",
           p: `Di solito è ansia da separazione, comune tra i 6 mesi e i 3 anni (${h.ext("nhsSep", "NHS")}).`,
           li: ["<strong>Di giorno:</strong> giocate a cucù e provate separazioni molto brevi, ogni volta un po' più lunghe.", "<strong>All'ora della nanna:</strong> salutalo con calma e affetto.", "<strong>Se il bambino piange:</strong> vai da lui. Non serve lasciarlo piangere."],
-          after: "L'NHS suggerisce anche di lasciargli qualcosa che abbia il tuo odore. Fallo solo di giorno e con qualcuno che controlla: nel lettino non deve esserci nulla di sciolto. Se il bambino è molto agitato, parlane con il pediatra.",
+          after: "L'NHS suggerisce anche di lasciargli qualcosa che abbia il tuo odore. Fallo solo di giorno e con qualcuno che controlla: nel lettino non deve esserci nulla di sciolto. Se il bambino è molto agitato, parlane con il pediatra. Molti genitori conoscono questa fase come la <a href=\"regressione-sonno-8-mesi.html\">regressione del sonno degli 8 mesi</a>.",
         },
         short: {
           h2: "Pisolini brevi a 9 mesi",

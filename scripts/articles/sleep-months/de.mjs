@@ -120,7 +120,7 @@ export default (h) => {
           h2: "Was sich mit 4 Monaten am Schlaf ändert",
           p: "Etwa in diesem Alter werden die Schlafzyklen langsam regelmäßig.",
           stat: { n: "≈ 4", unit: "Monate", p: `Bis etwa zu diesem Alter haben Babys keine regelmäßigen Schlafzyklen, so die ${h.ext("aapSleep", "American Academy of Pediatrics")}. Deines ist vielleicht etwas früher oder später dran.` },
-          after: `Manche Babys wachen häufiger auf, weil sie anfangen, zwischen den Zyklen ganz wach zu werden; viele nennen das eine „Regression“. ${PR}`,
+          after: `Manche Babys wachen häufiger auf, weil sie anfangen, zwischen den Zyklen ganz wach zu werden; viele nennen das <a href="schlafregression-4-monate.html">Schlafregression mit 4 Monaten</a>. ${PR}`,
         },
         short: {
           h2: "Kurze Nickerchen mit 4 Monaten: Da gibt es nichts zu reparieren",
@@ -205,7 +205,7 @@ export default (h) => {
           h2: "Weinen, wenn du das Zimmer verlässt",
           p: `Meist ist das Trennungsangst, häufig zwischen 6 Monaten und 3 Jahren (${h.ext("nhsSep", "NHS")}).`,
           li: ["<strong>Tagsüber:</strong> Spielt Guck-guck und übt ganz kurze Trennungen, jedes Mal etwas länger.", "<strong>Beim Schlafengehen:</strong> Verabschiede dich ruhig und liebevoll.", "<strong>Wenn dein Baby weint:</strong> Geh zu ihm. Du musst es nicht weinen lassen."],
-          after: "Der NHS schlägt außerdem vor, ihm etwas dazulassen, das nach dir riecht. Mach das nur tagsüber und wenn jemand aufpasst: Im Babybett sollte nichts Loses liegen. Ist dein Baby sehr verzweifelt, sprich mit der Kinderarztpraxis.",
+          after: "Der NHS schlägt außerdem vor, ihm etwas dazulassen, das nach dir riecht. Mach das nur tagsüber und wenn jemand aufpasst: Im Babybett sollte nichts Loses liegen. Ist dein Baby sehr verzweifelt, sprich mit der Kinderarztpraxis. Viele Eltern kennen diese Phase als <a href=\"schlafregression-8-monate.html\">Schlafregression mit 8 Monaten</a>.",
         },
         short: {
           h2: "Kurze Nickerchen mit 9 Monaten",
