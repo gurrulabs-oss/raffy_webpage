@@ -54,7 +54,7 @@
       },
       "inLanguage": "de-DE",
       "isAccessibleForFree": true,
-      "dateModified": "2026-11-05"
+      "dateModified": "2026-12-26"
     },
     {
       "@type": "FAQPage",
@@ -64,7 +64,7 @@
           "name": "Wie viel Gewicht darf ein Neugeborenes verlieren?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Die meisten verlieren in den ersten Tagen etwa 5-9§% ihres Geburtsgewichts, und bis zu rund 10§% können noch im Normalbereich liegen. Der tiefste Punkt liegt meist um Tag 3-4. Bei mehr als 10§% Verlust ruf bitte deine Kinderarztpraxis an."
+            "text": "Die meisten verlieren in den ersten Tagen etwa 5-9 % ihres Geburtsgewichts, und bis zu rund 10 % können noch im Normalbereich liegen. Der tiefste Punkt liegt meist um Tag 3-4. Bei mehr als 10 % Verlust ruf bitte deine Kinderarztpraxis an."
           }
         },
         {
@@ -72,7 +72,7 @@
           "name": "Wann erreicht es sein Geburtsgewicht wieder?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Die meisten Babys haben ihr Geburtsgewicht nach 10-14 Lebenstagen wieder erreicht; mit Säuglingsnahrung ernährte Babys oft etwas früher. Liegt dein Baby ab Tag 15 noch unter dem Geburtsgewicht, sprich mit deiner Kinderarztpraxis."
+            "text": "Die meisten Babys erreichen es in den ersten zwei Wochen wieder; mit Säuglingsnahrung oft etwas früher. Liegt dein Baby mit 2 Wochen (Tag 14) noch darunter, sprich es in der Kinderarztpraxis an; ist das mit 3 Wochen noch so, ruf dort an."
           }
         },
         {
@@ -80,7 +80,7 @@
           "name": "Wie wird der Prozentsatz des Gewichtsverlusts berechnet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Man zieht das heutige Gewicht vom Geburtsgewicht ab, teilt durch das Geburtsgewicht und multipliziert mit 100. Beispiel: Bei 3.400 g Geburtsgewicht und 3.170 g heute: (3.400 − 3.170) ÷ 3.400 × 100 = 6,8§%."
+            "text": "Man zieht das heutige Gewicht vom Geburtsgewicht ab, teilt durch das Geburtsgewicht und multipliziert mit 100. Beispiel: Bei 3.400 g Geburtsgewicht und 3.170 g heute: (3.400 − 3.170) ÷ 3.400 × 100 = 6,8 %."
           }
         },
         {
@@ -198,7 +198,14 @@
             <p class="hint" id="day-hint">0 = Tag der Geburt. Von 0 bis 28.</p>
             <p class="err" id="day-err" role="alert"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/></svg></span><span></span></p>
           </div>
-          <div class="actions">
+          <details class="wl-more"><summary><span>Mehr angeben (optional)<small>Stillen oder Säuglingsnahrung, und das letzte Gewicht</small></span></summary><div class="in">
+  <fieldset class="seg"><legend>Wie wird dein Baby ernährt?</legend><label><input type="radio" name="feed" value="pecho"><span>Stillen</span></label><label><input type="radio" name="feed" value="formula"><span>Säuglings&shy;nahrung</span></label><label><input type="radio" name="feed" value="mixta"><span>Gemischt</span></label></fieldset>
+  <div class="row2"><div class="field"><label for="lastw">Letztes Gewicht</label>
+  <div class="input-wrap"><input class="input" id="lastw" name="lastw" autocomplete="off" aria-describedby="lastw-hint lastw-err" type="text" inputmode="decimal" placeholder="3230"></div>
+  <p class="hint" id="lastw-hint">Das vor dem heutigen.</p><p class="err" id="lastw-err" role="alert"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/></svg></span><span></span></p></div><div class="field"><label for="lastd">An welchem Tag?</label>
+  <div class="input-wrap"><input class="input" id="lastd" name="lastd" autocomplete="off" aria-describedby="lastd-hint lastd-err" type="number" inputmode="numeric" min="0" max="27" step="1" placeholder="2"></div>
+  <p class="hint" id="lastd-hint">Lebenstage an dem Tag.</p><p class="err" id="lastd-err" role="alert"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/></svg></span><span></span></p></div></div>
+</div></details><div class="actions">
             <button class="btn btn-lg" type="submit">Berechnen</button>
             <button class="btn btn-text" type="reset">Zurücksetzen</button>
           </div>
@@ -222,16 +229,19 @@
             <p class="wl-title" data-r-title></p>
             <p class="res-alert" data-r-alert hidden role="alert"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/></svg></span><span></span></p>
             <div class="wl-scale">
-              <div class="chart-head">% Verlust gegenüber dem Geburtsgewicht <span>Bereiche des Ratgebers</span></div>
+              <div class="chart-head">% Verlust gegenüber dem Geburtsgewicht</div>
               <div class="wl-bar"><i class="wl-marker"></i></div>
-              <div class="wl-ticks"><span>0§%</span><span style="left:66.67%">8§%</span><span style="left:83.33%">10§%</span><span>12§%+</span></div>
-              <p class="wl-day" data-r-day></p>
+              <div class="wl-ticks"></div>
+              <p class="wl-day" data-r-day></p><p class="wl-src" data-r-src></p>
             </div>
             <ul class="tips" data-r-tips></ul>
-            <div class="appx white">
-              <img src="../../assets/feeding.webp" alt="Raffy-Bildschirm zu Mahlzeiten" width="84" height="124" loading="lazy" decoding="async">
-              <div class="copy"><b>Trage das Gewicht und die Mahlzeiten deines Babys in Raffy ein und komm zum nächsten Termin mit klaren Zahlen.</b><a class="btn-play sm" href="https://play.google.com/store/apps/details?id=com.gurrulabs.raffy" data-track-download="true" data-page-type="tool" data-cta-location="tool-result" aria-label="Jetzt bei Google Play herunterladen"><i class="gp-logo" aria-hidden="true"></i>Jetzt bei Google Play</a></div>
-            </div>
+            <div class="wl-app">
+  <div class="wl-app-copy"><span class="wl-app-brand"><img src="../../assets/raffy-logo.png" alt="" width="256" height="256" decoding="async" loading="lazy">Raffy-App</span>
+    <b class="wl-app-title" data-app-title></b><span class="wl-app-sub" data-app-sub></span></div>
+  <div class="wl-app-phone"><img src="../../assets/growth/app-growth-de.webp" alt="Wachstumsbildschirm von Raffy mit der Gewichtskurve eines Babys" width="720" height="1558" loading="lazy" decoding="async"></div>
+  <div class="wl-app-steps"><span><small>Geburt</small><b data-app-birth></b></span><span><small data-app-day></small><b data-app-now></b></span><span class="next"><small>Nächstes Mal</small><b>?</b></span></div>
+  <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.gurrulabs.raffy" data-track-download="true" data-page-type="tool" data-cta-location="tool-result"><i class="gp-logo" aria-hidden="true"></i><span class="two"><small>Kostenlos bei Google Play</small><span data-app-cta></span></span></a>
+</div>
             <p class="disclaimer"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span>Informationsangebot: Es stellt keine Diagnose und ersetzt nicht deine Kinderarztpraxis. Wenn dein Baby schlecht trinkt, sehr schläfrig ist oder wenig nasse Windeln hat, ruf an, auch wenn die Zahl normal aussieht. Gedacht für reif geborene Babys.</span></p>
           </section>
         </div>
@@ -243,27 +253,27 @@
           <p>Fast alle Neugeborenen verlieren in den ersten Tagen an Gewicht und haben es nach 10-14 Tagen wieder erreicht. Gib das Geburtsgewicht, das heutige Gewicht und die Lebenstage deines Babys ein: Der Rechner zeigt dir, wie viel Prozent es verloren (oder zugenommen) hat, und vergleicht das mit dem, was für diesen Tag zu erwarten ist. Die ausführliche Erklärung findest du in unserem Ratgeber zum <a href="../ratgeber/gewichtsverlust-neugeborenes-erste-woche.html">Gewichtsverlust beim Neugeborenen in der ersten Woche</a>.</p>
 
           <h2>So funktioniert es</h2>
-          <p>Zuerst berechnet er <strong>(Geburtsgewicht − heutiges Gewicht) ÷ Geburtsgewicht × 100</strong>. Danach wendet er diese Regeln der Reihe nach an und zeigt die erste, die zutrifft:</p>
-          <table>
-            <thead><tr><th scope="col">Regel</th><th scope="col">Was angezeigt wird</th></tr></thead>
-            <tbody>
-              <tr><td>Mehr als 10§% verloren</td><td>Kinderarztpraxis anrufen: „Ruf heute noch in der Kinderarztpraxis an“</td></tr>
-              <tr><td>15 Tage oder älter und noch unter dem Geburtsgewicht</td><td>Kinderarztpraxis anrufen: „Ruf in der Kinderarztpraxis an“</td></tr>
-              <tr><td>8§% bis 10§% verloren, Grenzen eingeschlossen</td><td>Nahe am Grenzwert</td></tr>
-              <tr><td>Gewicht gleich oder höher als bei der Geburt</td><td>Zu erwarten: „Das Geburtsgewicht ist schon wieder erreicht“</td></tr>
-              <tr><td>Weniger als 8§% verloren</td><td>Zu erwarten: „Im erwarteten Bereich“</td></tr>
-            </tbody>
-          </table>
-          <p>Darunter wiederholt das Ergebnis, was laut Tag-für-Tag-Tabelle des Ratgebers für diesen Tag zu erwarten ist. Ab Tag 5 gilt: Das Gewicht sollte steigen. Mit nur einer Messung kann das Tool nicht erkennen, ob es weiter sinkt, vergleiche den Wert also selbst mit dem vorherigen. Für Babys über 4 Wochen nutze den <a href="perzentilenrechner-baby-who.html">WHO-Perzentilenrechner</a>, und um die Flüssigkeitsaufnahme im Blick zu behalten, den <a href="nasse-windeln-baby-rechner.html">Nasse-Windeln-Rechner</a>.</p>
-
-          <h2>Praxisbeispiel</h2>
-          <p>Ein Baby, das mit 3.400 g geboren wurde und an Tag 3 heute 3.170 g wiegt, hat 230 g verloren, also 6,8§%. Das Tool zeigt „Im erwarteten Bereich“ und erinnert dich daran, dass für dieses Baby 10§% genau 340 g sind: Liegt das Gewicht unter 3.060 g, solltest du anrufen.</p>
+          <p>Zuerst rechnet er <strong>(Geburtsgewicht − heutiges Gewicht) ÷ Geburtsgewicht × 100</strong>. Dann vergleicht er das Ergebnis mit den Grenzen für das Alter in Tagen, denn derselbe Prozentsatz bedeutet an Tag 3 nicht dasselbe wie an Tag 14:</p>
+<div class="table-cards"><table class="wl-bands"><thead><tr><th scope="col">Tag</th><th scope="col">Zu erwarten</th><th scope="col">Im Auge behalten</th><th scope="col">Kinderarztpraxis anrufen</th><th scope="col">Quelle</th></tr></thead><tbody>
+<tr><td data-label="Tag">0-6</td><td data-label="Zu erwarten">Weniger als 8 %</td><td data-label="Im Auge behalten">8-10 %</td><td data-label="Kinderarztpraxis anrufen">Mehr als 10 %</td><td data-label="Quelle">AAP und ABM</td></tr>
+<tr><td data-label="Tag">7-13</td><td data-label="Zu erwarten">Weniger als 5 %</td><td data-label="Im Auge behalten">5-8 %</td><td data-label="Kinderarztpraxis anrufen">Mehr als 8 %</td><td data-label="Quelle">WHO, erste 7 Tage</td></tr>
+<tr><td data-label="Tag">14-20</td><td data-label="Zu erwarten">Gewicht wieder erreicht</td><td data-label="Im Auge behalten">Darunter, bis 8 %</td><td data-label="Kinderarztpraxis anrufen">Mehr als 8 %</td><td data-label="Quelle">AAP, 2 Wochen</td></tr>
+<tr><td data-label="Tag">21-28</td><td data-label="Zu erwarten">Gewicht wieder erreicht</td><td data-label="Im Auge behalten">-</td><td data-label="Kinderarztpraxis anrufen">Jedes % darunter</td><td data-label="Quelle">NHS und ABM, 3 Wochen</td></tr>
+</tbody></table></div>
+<p>Sind mehr als 10 % verloren, heißt es im Ergebnis, noch heute anzurufen, egal an welchem Tag. <strong>Was unser eigenes Kriterium ist:</strong> Für den prozentualen Verlust zwischen Tag 8 und 20 gibt es keine veröffentlichten Daten. Deshalb behalten wir dort die 8-%-Grenze von Tag 7 bei, denn ab dann ist eine Zunahme üblich.</p>
+<h3>Wenn du mehr angibst</h3>
+<ul><li><strong>Säuglingsnahrung:</strong> Babys mit Säuglingsnahrung verlieren meist weniger. Von Tag 0 bis 6 reicht der erwartete Bereich bis 8,4 %, und über 9,5 % solltest du anrufen. Ab Tag 17 ruf an, wenn dein Baby noch unter dem Geburtsgewicht liegt (Macdonald 2003, eine einzige Studie).</li>
+<li><strong>Stillen oder gemischt:</strong> Es gilt die allgemeine Tabelle.</li>
+<li><strong>Letztes Gewicht:</strong> Stammt es von Tag 5 oder später und wiegt dein Baby heute mehr als 50 g weniger, raten wir zum Anruf. Die 50-g-Grenze stammt von der WHO (Tag 7-14); sie schon ab Tag 5 anzuwenden, ist unser eigenes Kriterium. Ist die Abnahme kleiner, oder war das Gewicht von vor Tag 5 und dein Baby ist jetzt 5 Tage oder älter, raten wir, noch einmal zu wiegen.</li></ul>
+<p>Für Babys, die älter als 4 Wochen sind, nutze den <a href="perzentilenrechner-baby-who.html">WHO-Perzentilrechner</a>, und um die Flüssigkeitsversorgung im Blick zu behalten, den <a href="nasse-windeln-baby-rechner.html">Windelrechner</a>.</p>
+<h2>Rechenbeispiel</h2>
+<p>Ein Baby mit 3.400 g Geburtsgewicht, das an Tag 3 3.140 g wiegt, hat 260 g verloren, also 7,6 %: „Im erwarteten Bereich“. Wiegt es an Tag 14 dieselben 3.140 g, lautet das Ergebnis „Im Auge behalten“, denn in diesem Alter haben die meisten ihr Geburtsgewicht wieder erreicht.</p>
 
           <h2>Häufige Fragen</h2>
           <div class="faq">
-            <details><summary>Wie viel Gewicht darf ein Neugeborenes verlieren?</summary><p>Die meisten verlieren in den ersten Tagen etwa 5-9§% ihres Geburtsgewichts, und bis zu rund 10§% können noch im Normalbereich liegen. Der tiefste Punkt liegt meist um Tag 3-4. Bei mehr als 10§% Verlust ruf bitte deine Kinderarztpraxis an.</p></details>
-            <details><summary>Wann erreicht es sein Geburtsgewicht wieder?</summary><p>Die meisten Babys haben ihr Geburtsgewicht nach 10-14 Lebenstagen wieder erreicht; mit Säuglingsnahrung ernährte Babys oft etwas früher. Liegt dein Baby ab Tag 15 noch unter dem Geburtsgewicht, sprich mit deiner Kinderarztpraxis.</p></details>
-            <details><summary>Wie wird der Prozentsatz des Gewichtsverlusts berechnet?</summary><p>Man zieht das heutige Gewicht vom Geburtsgewicht ab, teilt durch das Geburtsgewicht und multipliziert mit 100. Beispiel: Bei 3.400 g Geburtsgewicht und 3.170 g heute: (3.400 − 3.170) ÷ 3.400 × 100 = 6,8§%.</p></details>
+            <details><summary>Wie viel Gewicht darf ein Neugeborenes verlieren?</summary><p>Die meisten verlieren in den ersten Tagen etwa 5-9 % ihres Geburtsgewichts, und bis zu rund 10 % können noch im Normalbereich liegen. Der tiefste Punkt liegt meist um Tag 3-4. Bei mehr als 10 % Verlust ruf bitte deine Kinderarztpraxis an.</p></details>
+            <details><summary>Wann erreicht es sein Geburtsgewicht wieder?</summary><p>Die meisten Babys erreichen es in den ersten zwei Wochen wieder; mit Säuglingsnahrung oft etwas früher. Liegt dein Baby mit 2 Wochen (Tag 14) noch darunter, sprich es in der Kinderarztpraxis an; ist das mit 3 Wochen noch so, ruf dort an.</p></details>
+            <details><summary>Wie wird der Prozentsatz des Gewichtsverlusts berechnet?</summary><p>Man zieht das heutige Gewicht vom Geburtsgewicht ab, teilt durch das Geburtsgewicht und multipliziert mit 100. Beispiel: Bei 3.400 g Geburtsgewicht und 3.170 g heute: (3.400 − 3.170) ÷ 3.400 × 100 = 6,8 %.</p></details>
             <details><summary>Kann ich das Gewicht in Kilogramm eingeben?</summary><p>Ja. Du kannst 3400, 3.400 oder 3,4 eingeben: Der Rechner versteht alle drei als 3.400 g.</p></details>
             <details><summary>Gilt das auch für Frühgeborene?</summary><p>Nein. Die Bereiche stammen aus Studien mit reif geborenen Babys. Wurde dein Baby zu früh geboren, sagt dir sein Ärzteteam, welchen Verlust du erwarten kannst.</p></details>
           </div>
@@ -274,13 +284,18 @@
           <section class="sources" aria-labelledby="sources">
             <h2 id="sources">Quellen</h2>
             <ol>
+            <li><span><span class="org">Weltgesundheitsorganisation (WHO)</span><a href="https://www.who.int/tools/child-growth-standards/standards/weight-velocity" target="_blank" rel="noopener">Weight velocity: Gewichtsveränderung von der Geburt bis 60 Tage (auf Englisch)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></span></li>
+            <li><span><span class="org">Academy of Breastfeeding Medicine</span><a href="https://www.bfmed.org/protocols" target="_blank" rel="noopener">Klinisches Protokoll Nr. 3 (auf Englisch)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></span></li>
+            <li><span><span class="org">Archives of Disease in Childhood (2003) · Macdonald et al.</span><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1763225/" target="_blank" rel="noopener">Neonatal weight loss in breast and formula fed infants (auf Englisch)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></span></li>
+            <li><span><span class="org">NHS (Großbritannien)</span><a href="https://www.nhs.uk/baby/babys-development/height-weight-and-reviews/baby-height-and-weight/" target="_blank" rel="noopener">Your baby's weight and height (auf Englisch)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></span></li>
+            <li><span><span class="org">American Academy of Pediatrics · HealthyChildren.org</span><a href="https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/Warning-Signs-of-Breastfeeding-Problems.aspx" target="_blank" rel="noopener">Warning Signs of Breastfeeding Problems (auf Englisch)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></span></li>
             <li><span><span class="org">Pediatrics (2015) · Flaherman et al.</span><a href="https://pubmed.ncbi.nlm.nih.gov/25554815/" target="_blank" rel="noopener">Early weight loss nomograms for exclusively breastfed newborns (auf Englisch)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></span></li>
             <li><span><span class="org">Pediatrics (2016) · Paul et al.</span><a href="https://pubmed.ncbi.nlm.nih.gov/27940721/" target="_blank" rel="noopener">Weight change nomograms for the first month after birth (auf Englisch)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></span></li>
             <li><span><span class="org">American Academy of Pediatrics · HealthyChildren.org</span><a href="https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/How-to-Tell-if-Baby-is-Getting-Enough-Milk.aspx" target="_blank" rel="noopener">How to Tell if Your Breastfed Baby is Getting Enough Milk (auf Englisch)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></span></li>
             <li><span><span class="org">NHS (Großbritannien)</span><a href="https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-problems/enough-milk/" target="_blank" rel="noopener">Breastfeeding: is my baby getting enough milk? (auf Englisch)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></span></li>
             <li><span><span class="org">NEWT · Penn State und UCSF</span><a href="https://www.newbornweight.org/" target="_blank" rel="noopener">Newborn Weight Tool (NEWT) (auf Englisch)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></span></li>
             </ol>
-            <p class="checked">Zuletzt geprüft: 5. November 2026. Dieses Tool dient der Information und ersetzt keine ärztliche Beratung. <a href="../redaktionelle-richtlinien.html">Redaktionelle Richtlinien</a></p>
+            <p class="checked">Zuletzt geprüft: 26. Dezember 2026. Dieses Tool dient der Information und ersetzt keine ärztliche Beratung. <a href="../redaktionelle-richtlinien.html">Redaktionelle Richtlinien</a></p>
           </section>
         </div>
       </section>

@@ -27,7 +27,7 @@
 .wl-level.call::before { background: var(--coral-600); }
 .wl-top { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin: 14px 0 4px; }
 .wl-top b { font-family: var(--font-display); font-weight: 600; font-size: 64px; line-height: .95; letter-spacing: -.03em; color: #fff; }
-.wl-top span { color: #fff; font-size: var(--fs-sm); line-height: 1.35; padding-bottom: 6px; }
+.wl-top span { flex: 1 1 150px; color: #fff; font-size: var(--fs-sm); line-height: 1.35; padding-bottom: 6px; }
 .wl-top span small { display: block; font-size: var(--fs-xs); opacity: .9; }
 .wl-title { margin: 6px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; line-height: 1.2; color: #fff; }
 
@@ -40,7 +40,6 @@
 .wl-ticks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
 .wl-ticks span:first-child { left: 0; transform: none; }
 .wl-ticks span:last-child { right: 0; transform: none; }
-.wl-applink { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding: 12px 14px; border-radius: 14px; border: 1.5px solid #fff; color: #fff; font-size: var(--fs-sm); font-weight: 700; }
 .wl-day { margin: 10px 0 0; font-size: var(--fs-sm); line-height: 1.5; color: var(--ink-2); }
 .wl-day b { color: var(--ink); }
 
@@ -64,3 +63,58 @@
   .wl-top b { font-size: 52px; }
   .prose .wl-inline .pane { padding: 20px 16px; }
 }
+
+/* Optional fields, source line, bands table */
+.wl-more { margin-top: var(--s5); border: 1.5px solid var(--line-2); border-radius: 14px; background: #fff; }
+.wl-more summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 8px 16px; cursor: pointer; list-style: none; font-weight: 700; font-size: .9375rem; color: var(--ink); }
+.wl-more summary::-webkit-details-marker { display: none; }
+.wl-more summary small { display: block; font-weight: 600; font-size: var(--fs-xs); color: var(--ink-3); }
+.gtool .wl-more { padding: 0; }
+.pane.res .tips { margin-bottom: var(--s4); }
+.wl-more summary:focus-visible { outline: var(--focus-outline); outline-offset: 2px; border-radius: 14px; }
+.wl-more .in { padding: 4px 16px 18px; }
+.wl-more .seg { grid-template-columns: 1fr 1fr 1fr; }
+.wl-more .seg legend { position: static; width: auto; height: auto; clip: auto; margin-bottom: 6px; font-weight: 700; font-size: .875rem; color: var(--ink-2); }
+.wl-more .seg span { height: 46px; font-size: .9375rem; }
+.wl-more .field { margin-top: 0; }
+.prose .wl-inline .pane > .wl-more { margin-top: 18px; }
+.wl-level.near { white-space: nowrap; }
+.wl-bar::after { content: ""; position: absolute; left: 16%; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: #fff; }
+.wl-marker { z-index: 1; }
+.wl-where { display: block; margin-top: 6px; }
+.wl-src { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: var(--fs-xs); line-height: 1.5; color: var(--ink-2); }
+.wl-src a { color: var(--mint-700); text-decoration: underline; }
+.pane.res .tips a { color: #fff; text-decoration: underline; }
+.wl-bands td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+/* Download banner in the result (tool page + article widget) */
+.wl-app { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: 0 18px; margin-top: 22px; padding: 22px; overflow: hidden; border-radius: 24px; color: var(--ink);
+  background: radial-gradient(circle at 88% 12%, #ffe3a3 0, transparent 46%), linear-gradient(150deg, #e2f8ee, #bfead9); box-shadow: 0 18px 36px -16px rgba(10, 18, 50, .6); transition: transform .2s ease, box-shadow .2s ease; }
+.wl-app-copy { padding-bottom: 20px; }
+.wl-app-brand { display: flex; align-items: center; gap: 8px; font-size: var(--fs-xs); font-weight: 800; color: var(--ink-2); }
+.wl-app-brand img { width: 26px; height: 26px; border-radius: 8px; background: #fff; }
+.wl-app-title { display: block; margin-top: 12px; font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; line-height: 1.12; letter-spacing: -.015em; color: var(--ink); text-wrap: balance; white-space: pre-line; }
+.wl-app-sub { display: block; margin-top: 10px; font-size: 1rem; line-height: 1.45; color: var(--ink-2); }
+.wl-app-phone { height: 0; min-height: 100%; clip-path: inset(-30px -30px -10px -30px); }
+.wl-app-phone img { display: block; width: 176px; max-width: none; height: auto; border: 5px solid #111827; border-radius: 24px; transform: rotate(4deg); transform-origin: 50% 0; box-shadow: 0 16px 30px -12px rgba(10, 18, 50, .55); transition: transform .25s ease; }
+.wl-app-steps { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 8px; border-radius: 18px; background: #fff; box-shadow: 0 10px 24px -12px rgba(10, 18, 50, .45); }
+.wl-app-steps span { padding: 8px 6px; border-radius: 12px; border: 2px solid transparent; background: var(--mint-50, #f0faf6); text-align: center; }
+.wl-app-steps small { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.wl-app-steps b { display: block; font-size: 1.1875rem; font-weight: 800; line-height: 1.3; color: var(--ink); white-space: nowrap; }
+.wl-app-steps .next { border: 2px dashed var(--navy-500); background: #fff; }
+.wl-app-steps .next b { color: var(--navy-500); }
+.wl-app .btn-play { grid-column: 1 / -1; position: static; min-height: 60px; margin-top: 12px; padding: 0 1.2rem; font-size: 1.125rem; border-radius: 16px; }
+.wl-app .btn-play .two { flex-direction: column; align-items: flex-start; gap: 2px; }
+.wl-app .btn-play .two small { font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: .9; }
+.wl-app .btn-play::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 24px; } /* the whole card is the link */
+.wl-app .btn-play:hover { transform: none; }
+.wl-app:hover { transform: translateY(-3px); box-shadow: 0 24px 44px -16px rgba(10, 18, 50, .7); }
+.wl-app:hover .wl-app-phone img { transform: rotate(0) translateY(-6px); }
+@media (max-width: 720px) {
+  .wl-app { grid-template-columns: minmax(0, 1fr) 104px; gap: 0 12px; padding: 18px 16px 16px; }
+  .wl-app-title { font-size: 1.375rem; }
+  .wl-app-sub { font-size: .9375rem; }
+  .wl-app-phone img { width: 112px; border-width: 4px; border-radius: 18px; }
+  .wl-app-steps b { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .wl-app, .wl-app-phone img { transition: none; } .wl-app:hover { transform: none; } .wl-app:hover .wl-app-phone img { transform: rotate(4deg); } }
