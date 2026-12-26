@@ -54,7 +54,7 @@
       },
       "inLanguage": "it-IT",
       "isAccessibleForFree": true,
-      "dateModified": "2026-11-05"
+      "dateModified": "2026-12-26"
     },
     {
       "@type": "FAQPage",
@@ -72,7 +72,7 @@
           "name": "Quando recupera il peso alla nascita?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La maggior parte dei bambini recupera il peso alla nascita entro 10-14 giorni di vita; quelli allattati con latte artificiale, spesso un po' prima. Se dal giorno 15 il tuo bambino è ancora sotto il peso alla nascita, parlane con il pediatra."
+            "text": "La maggior parte dei bambini lo recupera nelle prime due settimane; con il latte artificiale, spesso un po' prima. Se a 2 settimane (giorno 14) è ancora sotto, parlane con il pediatra; se è ancora così a 3 settimane, chiamalo."
           }
         },
         {
@@ -198,7 +198,14 @@
             <p class="hint" id="day-hint">0 = il giorno del parto. Da 0 a 28.</p>
             <p class="err" id="day-err" role="alert"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/></svg></span><span></span></p>
           </div>
-          <div class="actions">
+          <details class="wl-more"><summary><span>Aggiungi altri dati (facoltativo)<small>Seno o latte artificiale, e l'ultimo peso</small></span></summary><div class="in">
+  <fieldset class="seg"><legend>Come mangia?</legend><label><input type="radio" name="feed" value="pecho"><span>Seno</span></label><label><input type="radio" name="feed" value="formula"><span>Artificiale</span></label><label><input type="radio" name="feed" value="mixta"><span>Misto</span></label></fieldset>
+  <div class="row2"><div class="field"><label for="lastw">Ultimo peso</label>
+  <div class="input-wrap"><input class="input" id="lastw" name="lastw" autocomplete="off" aria-describedby="lastw-hint lastw-err" type="text" inputmode="decimal" placeholder="3230"></div>
+  <p class="hint" id="lastw-hint">Quello precedente a oggi.</p><p class="err" id="lastw-err" role="alert"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/></svg></span><span></span></p></div><div class="field"><label for="lastd">Che giorno era?</label>
+  <div class="input-wrap"><input class="input" id="lastd" name="lastd" autocomplete="off" aria-describedby="lastd-hint lastd-err" type="number" inputmode="numeric" min="0" max="27" step="1" placeholder="2"></div>
+  <p class="hint" id="lastd-hint">Giorni di vita quel giorno.</p><p class="err" id="lastd-err" role="alert"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/></svg></span><span></span></p></div></div>
+</div></details><div class="actions">
             <button class="btn btn-lg" type="submit">Calcola</button>
             <button class="btn btn-text" type="reset">Reimposta</button>
           </div>
@@ -222,16 +229,19 @@
             <p class="wl-title" data-r-title></p>
             <p class="res-alert" data-r-alert hidden role="alert"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/></svg></span><span></span></p>
             <div class="wl-scale">
-              <div class="chart-head">% persa rispetto al peso alla nascita <span>fasce della guida</span></div>
+              <div class="chart-head">% persa rispetto al peso alla nascita</div>
               <div class="wl-bar"><i class="wl-marker"></i></div>
-              <div class="wl-ticks"><span>0%</span><span style="left:66.67%">8%</span><span style="left:83.33%">10%</span><span>12%+</span></div>
-              <p class="wl-day" data-r-day></p>
+              <div class="wl-ticks"></div>
+              <p class="wl-day" data-r-day></p><p class="wl-src" data-r-src></p>
             </div>
             <ul class="tips" data-r-tips></ul>
-            <div class="appx white">
-              <img src="../../assets/feeding.webp" alt="Schermata dell'alimentazione in Raffy" width="84" height="124" loading="lazy" decoding="async">
-              <div class="copy"><b>Annota il peso del tuo bambino e le sue poppate in Raffy e arriva alla prossima visita con numeri chiari.</b><a class="btn-play sm" href="https://play.google.com/store/apps/details?id=com.gurrulabs.raffy" data-track-download="true" data-page-type="tool" data-cta-location="tool-result" aria-label="Scarica su Google Play"><i class="gp-logo" aria-hidden="true"></i>Disponibile su Google Play</a></div>
-            </div>
+            <div class="wl-app">
+  <div class="wl-app-copy"><span class="wl-app-brand"><img src="../../assets/raffy-logo.png" alt="" width="256" height="256" decoding="async" loading="lazy">App Raffy</span>
+    <b class="wl-app-title" data-app-title></b><span class="wl-app-sub" data-app-sub></span></div>
+  <div class="wl-app-phone"><img src="../../assets/growth/app-growth-it.webp" alt="Schermata della crescita in Raffy, con la curva del peso di un bambino" width="720" height="1558" loading="lazy" decoding="async"></div>
+  <div class="wl-app-steps"><span><small>Nascita</small><b data-app-birth></b></span><span><small data-app-day></small><b data-app-now></b></span><span class="next"><small>Prossimo</small><b>?</b></span></div>
+  <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.gurrulabs.raffy" data-track-download="true" data-page-type="tool" data-cta-location="tool-result"><i class="gp-logo" aria-hidden="true"></i><span class="two"><small>Gratis su Google Play</small><span data-app-cta></span></span></a>
+</div>
             <p class="disclaimer"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span>Strumento educativo: non fa diagnosi e non sostituisce il pediatra. Se il tuo bambino mangia poco, è molto assonnato o bagna pochi pannolini, chiama anche se il numero sembra nella norma. Pensato per neonati nati a termine.</span></p>
           </section>
         </div>
@@ -243,26 +253,26 @@
           <p>Quasi tutti i neonati perdono peso nei primi giorni e lo recuperano entro 10-14 giorni circa. Inserisci il peso alla nascita, quello di oggi e i giorni di vita del tuo bambino: il calcolatore ti dice quale percentuale ha perso (o guadagnato) e la confronta con quanto è atteso per quel giorno. Per la spiegazione completa leggi la nostra guida sul <a href="../articoli/calo-ponderale-neonato-prima-settimana.html">calo ponderale del neonato nella prima settimana</a>.</p>
 
           <h2>Come funziona</h2>
-          <p>Prima calcola <strong>(peso alla nascita − peso di oggi) ÷ peso alla nascita × 100</strong>. Poi applica queste regole in ordine e mostra la prima che si verifica:</p>
-          <table>
-            <thead><tr><th scope="col">Regola</th><th scope="col">Cosa mostra</th></tr></thead>
-            <tbody>
-              <tr><td>Ha perso più del 10%</td><td>Chiama il pediatra: «Chiama oggi il pediatra»</td></tr>
-              <tr><td>15 giorni o più e ancora sotto il peso alla nascita</td><td>Chiama il pediatra: «Chiama il pediatra»</td></tr>
-              <tr><td>Ha perso dall'8% al 10%, estremi inclusi</td><td>Vicino al limite</td></tr>
-              <tr><td>Pesa come alla nascita o di più</td><td>Nella norma: «Ha già recuperato il peso della nascita»</td></tr>
-              <tr><td>Ha perso meno dell'8%</td><td>Nella norma: «Entro i valori attesi»</td></tr>
-            </tbody>
-          </table>
-          <p>Sotto, il risultato ripete quanto è atteso per quel giorno secondo la tabella giorno per giorno della guida. Dal giorno 5 ricorda che il peso dovrebbe salire: con una sola misurazione lo strumento non può sapere se continua a scendere, quindi confrontala tu con la precedente. Per i neonati con più di 4 settimane usa il <a href="calcolatore-percentili-oms.html">calcolatore di percentili OMS</a> e, per controllare l'idratazione, il <a href="calcolatore-pannolini-neonato.html">calcolatore dei pannolini</a>.</p>
-
-          <h2>Esempio pratico</h2>
-          <p>Un bambino nato con 3.400 g che oggi, al suo giorno 3, pesa 3.170 g ha perso 230 g, il 6,8%. Lo strumento mostra «Entro i valori attesi» e ti ricorda che, per lui, il 10% sono 340 g: sotto i 3.060 g conviene chiamare.</p>
+          <p>Prima calcola <strong>(peso alla nascita − peso di oggi) ÷ peso alla nascita × 100</strong>. Poi confronta il risultato con i limiti per i suoi giorni di vita, perché la stessa percentuale non ha lo stesso significato al giorno 3 e al giorno 14:</p>
+<div class="table-cards"><table class="wl-bands"><thead><tr><th scope="col">Giorno</th><th scope="col">Nella norma</th><th scope="col">Da tenere d'occhio</th><th scope="col">Chiama il pediatra</th><th scope="col">Da dove viene</th></tr></thead><tbody>
+<tr><td data-label="Giorno">0-6</td><td data-label="Nella norma">Meno dell'8%</td><td data-label="Da tenere d'occhio">8-10%</td><td data-label="Chiama il pediatra">Più del 10%</td><td data-label="Da dove viene">AAP e ABM</td></tr>
+<tr><td data-label="Giorno">7-13</td><td data-label="Nella norma">Meno del 5%</td><td data-label="Da tenere d'occhio">5-8%</td><td data-label="Chiama il pediatra">Più dell'8%</td><td data-label="Da dove viene">OMS, primi 7 giorni</td></tr>
+<tr><td data-label="Giorno">14-20</td><td data-label="Nella norma">Peso recuperato</td><td data-label="Da tenere d'occhio">Sotto, fino all'8%</td><td data-label="Chiama il pediatra">Più dell'8%</td><td data-label="Da dove viene">AAP, 2 settimane</td></tr>
+<tr><td data-label="Giorno">21-28</td><td data-label="Nella norma">Peso recuperato</td><td data-label="Da tenere d'occhio">-</td><td data-label="Chiama il pediatra">Qualsiasi % sotto</td><td data-label="Da dove viene">NHS e ABM, 3 settimane</td></tr>
+</tbody></table></div>
+<p>Se ha perso più del 10%, il risultato dice di chiamare oggi stesso, qualunque sia il giorno. <strong>Cosa è un criterio nostro:</strong> non ci sono dati pubblicati sulla percentuale persa tra il giorno 8 e il 20, quindi lì manteniamo il limite dell'8% del giorno 7, perché da allora di norma il peso aumenta.</p>
+<h3>Se aggiungi altri dati</h3>
+<ul><li><strong>Latte artificiale:</strong> i neonati allattati con latte artificiale di solito perdono meno. Dal giorno 0 al 6 la fascia attesa arriva all'8,4% e oltre il 9,5% conviene chiamare. Dal giorno 17, chiama se è ancora sotto il peso alla nascita (Macdonald 2003, un solo studio).</li>
+<li><strong>Seno o misto:</strong> vale la tabella generale.</li>
+<li><strong>Ultimo peso:</strong> se era del giorno 5 o successivo e oggi pesa oltre 50 g in meno, ti diciamo di chiamare. La soglia di 50 g viene dall'OMS (giorni 7-14); applicarla dal giorno 5 è un criterio nostro. Se il calo è minore, o se quel peso era precedente al giorno 5 e il tuo bambino ha già 5 giorni o più, suggeriamo di ripetere la pesata.</li></ul>
+<p>Per i neonati con più di 4 settimane usa il <a href="calcolatore-percentili-oms.html">calcolatore di percentili OMS</a> e, per tenere d'occhio l'idratazione, il <a href="calcolatore-pannolini-neonato.html">calcolatore di pannolini</a>.</p>
+<h2>Esempio pratico</h2>
+<p>Un bambino nato con 3.400 g che al giorno 3 pesa 3.140 g ha perso 260 g, cioè il 7,6%: «Entro i valori attesi». Se pesa gli stessi 3.140 g al giorno 14, il risultato diventa «Da tenere d'occhio», perché a quell'età la maggior parte ha già recuperato il peso alla nascita.</p>
 
           <h2>Domande frequenti</h2>
           <div class="faq">
             <details><summary>Quanto peso è normale che perda un neonato?</summary><p>La maggior parte perde circa il 5-9% del peso alla nascita nei primi giorni, e fino a circa il 10% può ancora rientrare nella norma. Il punto più basso arriva in genere intorno al giorno 3-4. Se perde più del 10%, conviene chiamare il pediatra.</p></details>
-            <details><summary>Quando recupera il peso alla nascita?</summary><p>La maggior parte dei bambini recupera il peso alla nascita entro 10-14 giorni di vita; quelli allattati con latte artificiale, spesso un po' prima. Se dal giorno 15 il tuo bambino è ancora sotto il peso alla nascita, parlane con il pediatra.</p></details>
+            <details><summary>Quando recupera il peso alla nascita?</summary><p>La maggior parte dei bambini lo recupera nelle prime due settimane; con il latte artificiale, spesso un po' prima. Se a 2 settimane (giorno 14) è ancora sotto, parlane con il pediatra; se è ancora così a 3 settimane, chiamalo.</p></details>
             <details><summary>Come si calcola la percentuale di peso perso?</summary><p>Si sottrae il peso di oggi dal peso alla nascita, si divide per il peso alla nascita e si moltiplica per 100. Per esempio, con 3.400 g alla nascita e 3.170 g oggi: (3.400 − 3.170) ÷ 3.400 × 100 = 6,8%.</p></details>
             <details><summary>Posso inserire il peso in chili?</summary><p>Sì. Puoi scrivere 3400, 3.400 o 3,4: il calcolatore li interpreta tutti come 3.400 g.</p></details>
             <details><summary>Va bene anche per i neonati prematuri?</summary><p>No. Le fasce derivano da studi su neonati nati a termine. Se il tuo bambino è nato prima del termine, il suo team medico ti dirà quale calo aspettarti.</p></details>
@@ -274,13 +284,18 @@
           <section class="sources" aria-labelledby="sources">
             <h2 id="sources">Fonti</h2>
             <ol>
+            <li><span><span class="org">Organizzazione Mondiale della Sanità</span><a href="https://www.who.int/tools/child-growth-standards/standards/weight-velocity" target="_blank" rel="noopener">Weight velocity: variazione di peso dalla nascita a 60 giorni (in inglese)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></span></li>
+            <li><span><span class="org">Academy of Breastfeeding Medicine</span><a href="https://www.bfmed.org/protocols" target="_blank" rel="noopener">Protocollo clinico n. 3 (in inglese)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></span></li>
+            <li><span><span class="org">Archives of Disease in Childhood (2003) · Macdonald et al.</span><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1763225/" target="_blank" rel="noopener">Neonatal weight loss in breast and formula fed infants (in inglese)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></span></li>
+            <li><span><span class="org">NHS (Regno Unito)</span><a href="https://www.nhs.uk/baby/babys-development/height-weight-and-reviews/baby-height-and-weight/" target="_blank" rel="noopener">Your baby's weight and height (in inglese)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></span></li>
+            <li><span><span class="org">Accademia Americana di Pediatria · HealthyChildren.org</span><a href="https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/Warning-Signs-of-Breastfeeding-Problems.aspx" target="_blank" rel="noopener">Warning Signs of Breastfeeding Problems (in inglese)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></span></li>
             <li><span><span class="org">Pediatrics (2015) · Flaherman et al.</span><a href="https://pubmed.ncbi.nlm.nih.gov/25554815/" target="_blank" rel="noopener">Early weight loss nomograms for exclusively breastfed newborns (in inglese)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></span></li>
             <li><span><span class="org">Pediatrics (2016) · Paul et al.</span><a href="https://pubmed.ncbi.nlm.nih.gov/27940721/" target="_blank" rel="noopener">Weight change nomograms for the first month after birth (in inglese)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></span></li>
             <li><span><span class="org">Accademia Americana di Pediatria · HealthyChildren.org</span><a href="https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/How-to-Tell-if-Baby-is-Getting-Enough-Milk.aspx" target="_blank" rel="noopener">How to Tell if Your Breastfed Baby is Getting Enough Milk (in inglese)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></span></li>
             <li><span><span class="org">NHS (Regno Unito)</span><a href="https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-problems/enough-milk/" target="_blank" rel="noopener">Breastfeeding: is my baby getting enough milk? (in inglese)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></span></li>
             <li><span><span class="org">NEWT · Penn State e UCSF</span><a href="https://www.newbornweight.org/" target="_blank" rel="noopener">Newborn Weight Tool (NEWT) (in inglese)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></span></li>
             </ol>
-            <p class="checked">Ultima verifica: 5 novembre 2026. Questo strumento è educativo, non è un parere medico. <a href="../politica-editoriale.html">Politica editoriale</a></p>
+            <p class="checked">Ultima verifica: 26 dicembre 2026. Questo strumento è educativo, non è un parere medico. <a href="../politica-editoriale.html">Politica editoriale</a></p>
           </section>
         </div>
       </section>
