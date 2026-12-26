@@ -229,6 +229,18 @@
       }
     },
     {
+      "id": "article_screen_time",
+      "type": "article",
+      "routes": {
+        "en": "/en/articles/screen-time-for-kids-by-age.html",
+        "es": "/es/articulos/pantallas-y-ninos-por-edad.html",
+        "fr": "/fr/articles/ecrans-enfants-temps-par-age.html",
+        "pt": "/pt/artigos/tempo-de-tela-por-idade.html",
+        "it": "/it/articoli/bambini-e-schermi.html",
+        "de": "/de/ratgeber/bildschirmzeit-kinder.html"
+      }
+    },
+    {
       "id": "article_toys_by_age",
       "type": "article",
       "routes": {

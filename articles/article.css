@@ -261,3 +261,24 @@
 .appx.diary .shot img { border-radius:22px; }
 @media (max-width:640px) { .why { grid-template-columns:1fr; } .why .ic { grid-row:auto; margin-bottom:10px; } .day-pair { grid-template-columns:1fr; } }
 @media (max-width:560px) { .appx.diary .shot { width:112px; height:196px; } }
+
+/* ---- T-073: screen-time article: age bands (.ages), screen kinds (.kinds), hard moments (.moments), effect size (.size) ---- */
+svg.i { fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+.g-sun { --g-bg:var(--sun-50); --g-fg:var(--sun-800); }
+.ages { display:grid; grid-template-columns:2fr 3fr; gap:10px; margin:0 0 var(--s4); }
+.ages > div { border-radius:var(--r-sm); padding:14px 16px; background:var(--g-bg); }
+.ages span { display:block; font-size:var(--fs-xs); font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--g-fg); }
+.ages b { display:block; margin:4px 0 2px; font-family:var(--font-display); font-weight:600; font-size:1.35rem; line-height:1.2; color:var(--ink); }
+.ages small { display:block; font-size:var(--fs-sm); line-height:1.45; color:var(--ink-2); }
+.why .size { display:inline-block; margin-top:10px; padding:4px 10px; border-radius:var(--r-pill); background:#fff; border:1px solid var(--line); font-size:var(--fs-xs); font-weight:700; color:var(--ink-2); }
+.why div p + p { margin-top:.5em; }
+.kinds { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:1.4em 0; }
+.kinds > div, .moments > div { border-radius:var(--r-md); padding:18px; background:var(--g-bg); }
+.kinds .ic, .moments .ic { display:grid; place-items:center; width:40px; height:40px; margin-bottom:12px; border-radius:12px; background:#fff; color:var(--g-fg); box-shadow:0 1px 3px rgba(29,47,111,.1); }
+.kinds .ic svg, .moments .ic svg { width:22px; height:22px; }
+.kinds h3, .moments h3 { margin:0 0 .5em; font-family:var(--font-display); font-weight:600; font-size:1.15rem; line-height:1.25; }
+.kinds p, .moments p { margin:0; font-size:.95rem; line-height:1.55; }
+.kinds p + p { margin-top:.8em; padding-top:.8em; border-top:1px solid var(--line); }
+.moments { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:1.2em 0 1.8em; }
+@media (max-width:900px) { .kinds { grid-template-columns:1fr; } }
+@media (max-width:560px) { .ages, .moments { grid-template-columns:1fr; } }
