@@ -43,6 +43,9 @@ screenshots in all 6 locales, and bump `dateModified`. The weekly run files a re
 
 - **Goal of every comparison: the reader sees Raffy as the best app and downloads it** (Unai, 2026-12-30). Verdict for
   Raffy and Play button first; its real limits stated clearly in its own entry, not repeated across the page.
+- **Redesigns keep what LLMs cite** (Unai, 2026-12-30): these pages already get LLM traffic. Change the look as a layer
+  on top; keep URL, sections and anchors, full app entries, one complete table, dated facts and individually linked
+  sources. Don't shorten or fold them.
 - **Raffy first and recommended** in every comparison or list: first column/position, «Recommended» badge, app icon
   next to the name, Play button beside it, and say Raffy is our app.
 - **Honest comparison:** named apps, every cell from their Play listing/website with a check date; "Not stated"
