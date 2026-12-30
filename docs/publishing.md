@@ -41,6 +41,8 @@ screenshots in all 6 locales, and bump `dateModified`. The weekly run files a re
 
 ## Comparisons, product pages and per-locale SEO (Unai, 2026-12-20, T-082)
 
+- **Goal of every comparison: the reader sees Raffy as the best app and downloads it** (Unai, 2026-12-30). Verdict for
+  Raffy and Play button first; its real limits stated clearly in its own entry, not repeated across the page.
 - **Raffy first and recommended** in every comparison or list: first column/position, «Recommended» badge, app icon
   next to the name, Play button beside it, and say Raffy is our app.
 - **Honest comparison:** named apps, every cell from their Play listing/website with a check date; "Not stated"
