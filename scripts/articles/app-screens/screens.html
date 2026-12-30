@@ -1,0 +1,162 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- App screens for the comparison articles (assets/compare/app-*.webp). ?screen=coach|diary|diapers&lang=en&raw=<captures dir>
+     Rendered by render.mjs (usage there). Canvas 1080x1680 = the app's 1080 px captures, status bar cropped, saved at 720x1120.
+     coach: the real «Sleep plan» capture scrolled to the day's schedule (header, cards, button and texts are capture pixels).
+     diary / diapers: recreated from the app's captures and Compose code; labels verbatim from its strings.xml (pt is European there). -->
+<style>
+@font-face{font-family:Rob;src:url(assets/Roboto.ttf);font-weight:100 900}
+@font-face{font-family:Dancing;src:url(assets/DancingScript.ttf);font-weight:400 700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1680px;overflow:hidden}
+#s{position:relative;width:1080px;height:1680px;overflow:hidden;font-family:Rob,sans-serif;letter-spacing:.015em;color:#25332E}
+#s *{position:absolute}#s span,#s b,#s br{position:static}
+.nav{left:0;right:0;bottom:0;height:60px;background:#fafafa}
+.nav::after{content:"";position:absolute;left:398px;top:25px;width:284px;height:11px;border-radius:6px;background:#5f5f5f}
+.card{left:33px;width:1014px;background:#fff;border-radius:63px;box-shadow:0 8px 26px rgba(37,80,66,.09)}
+.c{text-align:center;white-space:nowrap}
+.cut{left:42px;width:996px;border-radius:58px;overflow:hidden}
+.linen{background-color:#EDE4D5;background-image:repeating-linear-gradient(0deg,#0000 0 9px,#7a5a3012 9px 10.5px),repeating-linear-gradient(90deg,#0000 0 9px,#7a5a3012 9px 10.5px)}
+.hand{letter-spacing:0;font-family:Dancing;white-space:nowrap}
+.photo{background:#fff;padding:15px 15px 17px;box-shadow:0 5px 14px rgba(37,51,46,.28)}
+.photo>img{position:static!important;display:block;width:100%}
+.tape{opacity:.85;clip-path:polygon(0 0,100% 0,97% 20%,100% 40%,97% 60%,100% 80%,97% 100%,0 100%,3% 80%,0 60%,3% 40%,0 20%)}
+.tape::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff4d 0 7%,#0000 7% 15.7%)}
+.btn{display:flex;align-items:center;font-weight:700}.btn>*{position:static!important}
+.circ{border-radius:50%;display:grid;place-items:center;flex:none}.circ svg{position:static!important}
+</style></head><body><div id="s"></div>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search), LANG = Q.get('lang'), RAW = Q.get('raw');
+const T = {
+  en: { diary: 'Diary', today: 'Today', age: '6 months', write: 'Write today', photo: 'Add photo', sticker: 'Add sticker',
+    lines: ['First pear purée, and he loved it!', 'He laughed so hard at the giraffe'],
+    diapers: 'Diapers', unit: 'diapers', last: 'last one 30 min ago', wet: 'Wet', dirty: 'Dirty', both: 'Both',
+    wetLast: 'last one at 16:00', dirtyLast: 'last one at 12:40', other: 'Different time or a note', history: 'History' },
+  es: { diary: 'Diario', today: 'Hoy', age: '6 meses', write: 'Escribir hoy', photo: 'Añadir foto', sticker: 'Añadir pegatina',
+    lines: ['Primera papilla de pera, ¡le encantó!', 'Y se rio muchísimo con la jirafa'],
+    diapers: 'Pañales', unit: 'pañales', last: 'el último hace 30 min', wet: 'Pis', dirty: 'Caca', both: 'Pis y caca',
+    wetLast: 'el último a las 16:00', dirtyLast: 'la última a las 12:40', other: 'Otra hora o con nota', history: 'Historial' },
+  fr: { diary: 'Journal', today: "Aujourd'hui", age: '6 mois', write: "Écrire aujourd'hui", photo: 'Ajouter une photo', sticker: 'Ajouter un autocollant',
+    lines: ['Première purée de poire, il a adoré !', "Et la girafe l'a fait rire aux éclats"],
+    diapers: 'Couches', unit: 'couches', last: 'la dernière il y a 30 min', wet: 'Pipi', dirty: 'Caca', both: 'Les deux',
+    wetLast: 'le dernier à 16:00', dirtyLast: 'le dernier à 12:40', other: 'Autre heure ou une note', history: 'Historique' },
+  pt: { diary: 'Diário', today: 'Hoje', age: '6 meses', write: 'Escrever hoje', photo: 'Adicionar foto', sticker: 'Adicionar autocolante',
+    lines: ['Primeira papinha de pera, adorou!', 'E riu muito com a girafa'],
+    diapers: 'Fraldas', unit: 'fraldas', last: 'a última há 30 min', wet: 'Xixi', dirty: 'Cocó', both: 'Xixi e cocó',
+    wetLast: 'o último às 16:00', dirtyLast: 'o último às 12:40', other: 'Outra hora ou uma nota', history: 'Histórico' },
+  de: { diary: 'Tagebuch', today: 'Heute', age: '6 Monate', write: 'Heute schreiben', photo: 'Foto hinzufügen', sticker: 'Sticker hinzufügen',
+    lines: ['Erster Birnenbrei, er war begeistert!', 'Und über die Giraffe hat er so gelacht'],
+    diapers: 'Windeln', unit: 'Windeln', last: 'die letzte vor 30 min', wet: 'Nass', dirty: 'Voll', both: 'Beides',
+    wetLast: 'die letzte um 16:00', dirtyLast: 'die letzte um 12:40', other: 'Andere Uhrzeit oder Notiz', history: 'Verlauf' },
+  it: { diary: 'Diario', today: 'Oggi', age: '6 mesi', write: 'Scrivi oggi', photo: 'Aggiungi foto', sticker: 'Aggiungi adesivo',
+    lines: ['Prima pappa di pera, gli è piaciuta!', 'E con la giraffa ha riso tantissimo'],
+    diapers: 'Pannolini', unit: 'pannolini', last: "l'ultimo 30 min fa", wet: 'Pipì', dirty: 'Cacca', both: 'Entrambi',
+    wetLast: "l'ultima alle 16:00", dirtyLast: "l'ultima alle 12:40", other: 'Altro orario o una nota', history: 'Cronologia' }
+}[LANG];
+const G = '#2E6F5C', INK = '#25332E', GREY = '#6D7C74';
+const FILL = {
+  back: 'M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z', chev: 'M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z',
+  pencil: 'M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z',
+  image: 'M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z', down: 'M7 10l5 5 5-5z'
+};
+const PILE = 'M6.5 19.5h11a2.6 2.6 0 0 0 .4-5.2a2.4 2.4 0 0 0-2.2-3.4h-.4a2.6 2.6 0 0 0-2.4-3.6c.4-.9.2-2-.6-2.8-.4 1.3-1.6 1.8-2.8 2.2a2.5 2.5 0 0 0-.9 4.2a2.4 2.4 0 0 0-2.4 3.4a2.6 2.6 0 0 0 .3 5.2z';
+const DROP = 'M12 3.6C9.1 7.4 6.6 10.5 6.6 13.9a5.4 5.4 0 0 0 10.8 0c0-3.4-2.5-6.5-5.4-10.3z';
+const LINE = { // the app's own line icons (ic_diaper_*, ic_diary_sticker)
+  sticker: '<path stroke-width="2" d="M6 3.5h12A2.5 2.5 0 0 1 20.5 6v7L13 20.5H6A2.5 2.5 0 0 1 3.5 18V6A2.5 2.5 0 0 1 6 3.5zM20.5 13h-4a3.5 3.5 0 0 0-3.5 3.5v4"/>',
+  wet: `<path d="${DROP}M9.4 14.4a2.7 2.7 0 0 0 2.4 2.6"/>`, dirty: `<path d="${PILE}"/>`,
+  both: `<path stroke-width="3" transform="translate(-1.5 1.5) scale(.62)" d="${DROP}"/><path stroke-width="2.8" transform="translate(8.2 4.6) scale(.68)" d="${PILE}"/>`
+};
+const ic = (n, size, color = G, pos = '') => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" style="${pos}" ` +
+  (LINE[n] ? `fill="none" stroke="${color}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${LINE[n]}` : `fill="${color}"><path d="${FILL[n]}"/>`) + '</svg>';
+const box = (style, html = '', cls = '') => `<div class="${cls}" style="${style}">${html}</div>`;
+// text line centred on y; anchored left (x), right (r) or centred on x (c)
+const text = (html, y, fs, o = {}) => box(`top:${y - 50}px;line-height:100px;font-size:${fs}px;font-weight:${o.w || 700};color:${o.col || INK};white-space:nowrap;` +
+  (o.x !== undefined ? `left:${o.x}px;` : o.r !== undefined ? `right:${o.r}px;` : `left:${(o.c ?? 540) - 540}px;width:1080px;text-align:center;`), html);
+
+function coach() {
+  const top = LANG === 'es' || LANG === 'it' ? 867 : 920; // where the «day this week» card starts in each capture
+  const src = `${RAW}/${LANG}/coach-plan.png`, H = 684, Y = 200, CLIP = 1418, HEAD = 74;
+  const cut = (y, h, from, css = '') => `<div class="cut" style="top:${y}px;height:${h}px;${css}"><img src="${src}" style="left:-42px;top:${-from}px"></div>`;
+  const shade = 'box-shadow:0 8px 26px rgba(70,50,150,.10);';
+  const squeeze = y => y < 214 ? y : 214 + (y - 214) * (CLIP + HEAD - 214) / (2138 - 214); // the gradient reaches the button in its captured tone
+  const stops = ['c3aeff', 'c9b6ff', 'cfbeff', 'd5c6ff', 'daceff', 'ded5ff', 'e0daff', 'e3e0ff', 'e5e5ff', 'e1e5ff', 'd7e0ff', 'cfdbff', 'c6d6ff'].map((c, i) => `#${c} ${squeeze(i * 195)}px`);
+  return box(`left:0;top:${-HEAD}px;width:1080px;height:2340px;background:linear-gradient(${stops})`) +
+    box('left:0;top:0;width:1080px;height:140px;overflow:hidden', `<img src="${src}" style="left:0;top:${-HEAD}px">`) +
+    cut(Y, H, top, shade) + cut(Y + H + 32, CLIP - Y - H - 32, top + H + 32, 'border-radius:58px 58px 0 0;') +
+    box(`left:0;top:${CLIP}px;width:1080px;height:202px;overflow:hidden`, `<img src="${src}" style="left:0;top:-2138px">`);
+}
+
+function diary() { // the whole screen scrolls in the app: scrolled so the week strip is first
+  const day = new Date(2027, 0, 3), fmt = (d, o) => d.toLocaleDateString(LANG === 'pt' ? 'pt-PT' : LANG, o);
+  const dots = ['#7ED0B7', '#2E6F5C', '#A9B8B1', '#7ED0B7', '', '#2E6F5C', '#2E6F5C'];
+  let h = '';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(2027, 0, i - 3), sel = i === 6;
+    h += box(`left:${i * 132 + 48}px;top:49px;width:120px;height:205px;border-radius:48px;${sel ? `background:${G}` : ''}`,
+      text(sel ? T.today : fmt(d, { weekday: 'narrow' }).toUpperCase(), 53, sel && T.today.length > 8 ? 21 : 34, { c: 60, col: sel ? '#CFE7DE' : GREY }) + text(d.getDate(), 125, 50, { c: 60, col: sel ? '#fff' : INK }) +
+      (dots[i] ? box(`left:48px;top:161px;width:24px;height:24px;border-radius:50%;background:${dots[i]};${sel ? 'border:4px solid #fff' : ''}`) : ''));
+  }
+  const tape = (w, color, right, bottom) => { // washi strip on a photo corner, as the app draws it
+    const tw = w * .3, th = tw * 22 / 70;
+    return box(`width:${tw}px;height:${th}px;background:${color};${right ? 'right' : 'left'}:${-tw * .26}px;${bottom ? 'bottom' : 'top'}:${-th * .25}px;transform:rotate(${right !== bottom ? 38 : -38}deg)`, '', 'tape');
+  };
+  const photo = (src, l, t, w, rot, tapes) => box(`left:${l}px;top:${t}px;width:${w}px;transform:rotate(${rot}deg)`, `<img src="assets/${src}">${tapes}`, 'photo');
+  h += box('left:48px;top:285px;width:918px;height:812px;background:repeating-linear-gradient(180deg,#0000 0 87px,#DDE3EF 87px 90px) 0 -57px,#FFFCF1;border:3px solid #EFE5CC;border-radius:47px;overflow:hidden',
+    box('left:41px;top:36px;font-size:74px;line-height:90px;color:' + G, fmt(day, { weekday: 'long', day: 'numeric', month: 'long' }), 'hand" id="date') +
+    '<img src="assets/diary_mood_5.webp" style="left:664px;top:46px;width:72px">' +
+    box('left:758px;top:28px;width:108px;height:108px;background:#E3F5EE', ic('pencil', 50), 'circ') +
+    '<img src="assets/blue_profile.jpg" style="left:44px;top:134px;width:72px;height:72px;border-radius:50%;border:5px solid #57BFA3">' +
+    text(`<b style="color:#57BFA3">Leo</b> · ${T.age}`, 170, 40, { x: 134, col: GREY, w: 500 }) +
+    photo('scene-solids-1-b.jpg', 46, 488, 424, -3, tape(424, '#F0AE96', false, false)) +
+    photo('scene-sleep-2-a.jpg', 456, 492, 414, 3.5, tape(414, '#7ED0B7', true, false)) +
+    '<img src="assets/diary_sticker_giraffe_laughing.webp" style="left:732px;top:548px;width:150px;transform:rotate(6deg)">' +
+    T.lines.map((s, i) => box(`left:44px;top:${303 + i * 90}px;line-height:90px;font-size:60px;font-weight:500;color:#1E2A25`, s, 'hand line')).join(''));
+  const btn = (l, t, w, ht, css, icon, bg, col, label) => box(`left:${l}px;top:${t}px;width:${w}px;height:${ht}px;border-radius:63px;${css}`,
+    box(`width:120px;height:120px;margin:0 30px 0 36px;background:${bg}`, ic(icon, 58, col), 'circ') + `<div class="lb" style="flex:1;min-width:0">${label}</div>`, 'btn');
+  h += btn(48, 1134, 918, 191, `background:${G};color:#fff;font-size:47px`, 'pencil', '#ffffff33', '#fff', T.write) +
+    btn(48, 1356, 444, 166, `background:#E3F5EE;color:${G};font-size:44px;line-height:54px`, 'image', '#fff', G, T.photo) +
+    btn(522, 1356, 444, 166, `background:#E3F5EE;color:${G};font-size:44px;line-height:54px`, 'sticker', '#fff', G, T.sticker);
+  return box('inset:0', '', 'linen') + box('top:22px;height:1564px', h, 'card');
+}
+
+function diapers() { // captures at 720 px wide x 1.5
+  const R = 354, cx = 507, cy = 580, at = (hour, r = R) => { const a = Math.PI * (1 - (hour - 7) / 14); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
+  const now = 16.5, WET = '#4FA3D9', DIRTY = '#8E6F5E', len = Math.PI * R;
+  const arc = (a, b, css) => `<path fill="none" ${css} stroke-width="38" d="M${at(a)} A${R} ${R} 0 0 1 ${at(b)}"/>`;
+  const dot = (hour, l, r) => { const [x, y] = at(hour); return `<circle cx="${x}" cy="${y}" r="24" fill="#fff"/><path fill="${l}" d="M${x} ${y - 17.5}a17.5 17.5 0 0 0 0 35z"/><path fill="${r}" d="M${x} ${y - 17.5}a17.5 17.5 0 0 1 0 35z"/>`; };
+  const [sx, sy] = at(now), rest = len * (21 - now) / 14, dash = rest / 9.5;
+  let h = text(T.today, 63, 38, { c: 507 }) + ic('chev', 62, G, 'left:36px;top:100px;transform:scaleX(-1)') + ic('chev', 62, '#BFDDD3', 'left:916px;top:100px') +
+    Array.from({ length: 6 }, (_, i) => box(`left:${403 + i * 29}px;top:123px;width:16px;height:16px;border-radius:50%;background:${i % 2 ? '#CAD5FD' : '#BBD9CE'}`)).join('') +
+    box(`left:577px;top:123px;width:38px;height:16px;border-radius:8px;background:${G}`) +
+    `<svg width="1014" height="660" style="left:0;top:0">${arc(7, now, 'stroke="#BFE6D7"')}${arc(now, 21, `stroke="#E5E7E7" stroke-dasharray="${dash / 2} ${dash / 2}" stroke-dashoffset="${-dash / 2}"`)}` +
+    `${dot(7 + 2 / 3, WET, WET)}${dot(10.5, WET, DIRTY)}${dot(12 + 2 / 3, DIRTY, DIRTY)}${dot(15, WET, WET)}${dot(16, WET, WET)}<circle cx="${sx}" cy="${sy}" r="32" fill="#fff"/><circle cx="${sx}" cy="${sy}" r="27" fill="#DFA338"/></svg>` +
+    text(`<span style="font-size:80px">5</span> <span style="margin-left:8px">${T.unit}</span>`, 468, 46, { c: 507 }) + text(T.last, 545, 36, { c: 507, w: 400, col: GREY }) +
+    text('7:00', 624, 30, { c: 153, w: 400, col: GREY }) + text('21:00', 624, 30, { c: 861, w: 400, col: GREY });
+  const stat = (x, label, col, n, sub) => text(label.toLocaleUpperCase(LANG), 694, 28, { x, col }) + text(n, 762, 50, { x }) + text(sub, 818, 34, { x, w: 400, col: GREY });
+  h += stat(63, T.wet, WET, 4, T.wetLast) + stat(530, T.dirty, DIRTY, 2, T.dirtyLast) + box('left:507px;top:664px;width:2px;height:176px;background:#E3F5EE') + box('left:42px;top:868px;width:930px;height:3px;background:#E3F5EE');
+  const b = (x, bg, icon, col, label) => box(`left:${x}px;top:902px;width:297px;height:168px;border-radius:52px;background:${bg};font-size:39px;line-height:45px`,
+    box('width:84px;height:84px;margin:0 16px 0 21px;background:#ffffff80', ic(icon, 48, col), 'circ') + `<div class="lb q" style="flex:1;min-width:0">${label}</div>`, 'btn');
+  h += b(42, '#CAD9FD', 'wet', '#1D2F6F', T.wet) + b(359, '#F0AE97', 'dirty', INK, T.dirty) + b(675, '#7ED0B6', 'both', INK, T.both) +
+    box('left:0;top:1105px;width:1014px;justify-content:center;gap:16px;font-size:38px;line-height:66px;color:' + G, `${ic('pencil', 46)}<span>${T.other}</span>`, 'btn');
+  const hist = box(`left:42px;top:38px;height:78px;line-height:78px;padding:0 37px;border-radius:39px;background:${G};color:#fff;font-size:36px;font-weight:700`, T.history) +
+    text(T.today, 158, 34, { x: 42, col: GREY }) + text(`5 ${T.unit}`, 158, 34, { r: 42, col: GREY });
+  return box('inset:0;background:linear-gradient(#8DD5BF,#B1E4D3 450px,#D9F1E9 900px,#E1F4EC 1050px,#E8F7F0 1680px)') + ic('back', 60, G, 'left:66px;top:72px') +
+    text(T.diapers, 64, 58) + text(`Leo ${ic('down', 40, G, 'position:static!important;vertical-align:-9px')} · ${T.age}`, 136, 38, { col: G }) +
+    box('top:192px;height:1196px', h, 'card') + box('top:1412px;height:400px', hist, 'card');
+}
+
+document.getElementById('s').innerHTML = { coach, diary, diapers }[Q.get('screen')]() + '<div class="nav"></div>';
+// Labels shrink together until they fit, like the app's button metrics; anything still wider than its box fails the render.
+const over = e => e.scrollWidth > e.clientWidth || e.scrollHeight > e.parentElement.clientHeight - 20;
+document.fonts.ready.then(() => {
+  for (const sel of ['.q', '.lb:not(.q)']) {
+    const els = [...document.querySelectorAll(sel)];
+    for (let n = 0; n < 14 && els.some(over); n++) els.forEach(e => { e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) - 1 + 'px'; });
+    if (els.some(over)) document.title = 'OVERFLOW ' + sel;
+  }
+  const d = document.getElementById('date');
+  if (d && d.offsetWidth > 610) document.title = 'OVERFLOW date ' + d.offsetWidth;
+  for (const l of document.querySelectorAll('.line')) if (l.offsetWidth > 840) document.title = 'OVERFLOW line ' + l.offsetWidth;
+});
+</script></body></html>

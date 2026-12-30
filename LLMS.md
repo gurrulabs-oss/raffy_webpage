@@ -1,6 +1,6 @@
 # Raffy - Reference
 
-Last updated: 2026-12-21
+Last updated: 2026-12-30
 
 This is a plain factual reference about Raffy and raffyparenting.com. Other language versions of the site: [English](https://www.raffyparenting.com/en/), [Español](https://www.raffyparenting.com/es/), [Français](https://www.raffyparenting.com/fr/), [Português (Brasil)](https://www.raffyparenting.com/pt/), [Italiano](https://www.raffyparenting.com/it/), [Deutsch](https://www.raffyparenting.com/de/).
 
@@ -11,7 +11,7 @@ Raffy is an Android app for everyday baby care. It keeps sleep, feeding, growth,
 - Maker: Gurru Labs
 - Platform: Android only, on Google Play: https://play.google.com/store/apps/details?id=com.gurrulabs.raffy
 - Price: free: no premium, no ads, no in-app purchases
-- Google Play: 50+ downloads, no public rating yet (checked 2026-11-04)
+- Google Play: 100+ downloads, no public rating yet (checked 2026-12-30)
 - Languages of the website: English, Spanish, French, Portuguese (Brazil), Italian, German
 - Languages of the app: English, Spanish, French, Portuguese, German, Italian
 - Contact: gurrulabs@gmail.com ([contact page](https://www.raffyparenting.com/en/contact.html))
